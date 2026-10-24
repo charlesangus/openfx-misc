@@ -87,8 +87,6 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
 #define kParamUpperLabel "Upper"
 #define kParamUpperHint  "Highlight pixels higher than this value."
 
-#define kParamPremultChanged "premultChanged"
-
 #ifdef OFX_EXTENSIONS_NATRON
 #define OFX_COMPONENTS_OK(c) ((c)== ePixelComponentAlpha || (c) == ePixelComponentXY || (c) == ePixelComponentRGB || (c) == ePixelComponentRGBA)
 #else
@@ -337,7 +335,6 @@ public:
         , _dstClip(NULL)
         , _srcClip(NULL)
         , _maskClip(NULL)
-        , _premultChanged(NULL)
     {
 
         _dstClip = fetchClip(kOfxImageEffectOutputClipName);
@@ -362,8 +359,6 @@ public:
         _maskApply = ( ofxsMaskIsAlwaysConnected( OFX::getImageEffectHostDescription() ) && paramExists(kParamMaskApply) ) ? fetchBooleanParam(kParamMaskApply) : 0;
         _maskInvert = fetchBooleanParam(kParamMaskInvert);
         assert(_mix && _maskInvert);
-        _premultChanged = fetchBooleanParam(kParamPremultChanged);
-        assert(_premultChanged);
     }
 
 private:
@@ -377,7 +372,6 @@ private:
 
     /** @brief called when a clip has just been changed in some way (a rewire maybe) */
     virtual void changedClip(const InstanceChangedArgs &args, const std::string &clipName) OVERRIDE FINAL;
-    virtual void changedParam(const InstanceChangedArgs &args, const std::string &paramName) OVERRIDE FINAL;
 
 private:
     // do not need to delete these, the ImageEffect is managing them for us
@@ -395,7 +389,6 @@ private:
     DoubleParam* _mix;
     BooleanParam* _maskApply;
     BooleanParam* _maskInvert;
-    BooleanParam* _premultChanged; // set to true the first time the user connects src
 };
 
 
@@ -636,23 +629,6 @@ ClipTestPlugin::changedClip(const InstanceChangedArgs &args,
     if ( (clipName == kOfxImageEffectSimpleSourceClipName) &&
          _srcClip && _srcClip->isConnected()  &&
          ( args.reason == eChangeUserEdit) ) {
-        if ( !_premultChanged->getValue() ) {
-            if (_srcClip->getPixelComponents() != ePixelComponentRGBA) {
-                _premult->setValue(false);
-            } else {
-                switch ( _srcClip->getPreMultiplication() ) {
-                case eImageOpaque:
-                    _premult->setValue(false);
-                    break;
-                case eImagePreMultiplied:
-                    _premult->setValue(true);
-                    break;
-                case eImageUnPreMultiplied:
-                    _premult->setValue(false);
-                    break;
-                }
-            }
-        }
         switch ( _srcClip->getPixelComponents() ) {
         case ePixelComponentAlpha:
             _processR->setValue(false);
@@ -685,15 +661,6 @@ ClipTestPlugin::changedClip(const InstanceChangedArgs &args,
         }
     }
 } // ClipTestPlugin::changedClip
-
-void
-ClipTestPlugin::changedParam(const InstanceChangedArgs &args,
-                             const std::string &paramName)
-{
-    if ( (paramName == kParamPremult) && (args.reason == eChangeUserEdit) ) {
-        _premultChanged->setValue(true);
-    }
-}
 
 mDeclarePluginFactory(ClipTestPluginFactory, {ofxsThreadSuiteCheck();}, {});
 void
@@ -832,17 +799,6 @@ ClipTestPluginFactory::describeInContext(ImageEffectDescriptor &desc,
 
     ofxsPremultDescribeParams(desc, page);
     ofxsMaskMixDescribeParams(desc, page);
-
-    {
-        BooleanParamDescriptor* param = desc.defineBooleanParam(kParamPremultChanged);
-        param->setDefault(false);
-        param->setIsSecretAndDisabled(true);
-        param->setAnimates(false);
-        param->setEvaluateOnChange(false);
-        if (page) {
-            page->addChild(*param);
-        }
-    }
 } // ClipTestPluginFactory::describeInContext
 
 ImageEffect*

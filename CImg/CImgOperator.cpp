@@ -43,47 +43,6 @@ CImgOperatorPluginHelperBase::CImgOperatorPluginHelperBase(OfxImageEffectHandle 
     assert( _srcBClip && (!_srcBClip->isConnected() || _srcAClip->getPixelComponents() == ePixelComponentRGB || _srcBClip->getPixelComponents() == ePixelComponentRGBA) );
 }
 
-void
-CImgOperatorPluginHelperBase::changedClip(const InstanceChangedArgs &args,
-                                          const std::string &clipName)
-{
-    if ( (clipName == _srcAClipName) &&
-         _srcAClip && _srcAClip->isConnected() &&
-         ( args.reason == eChangeUserEdit) ) {
-        if ( _defaultUnpremult && _premultChanged && !_premultChanged->getValue() ) {
-            switch ( _srcAClip->getPreMultiplication() ) {
-            case eImageOpaque:
-                _premult->setValue(false);
-                break;
-            case eImagePreMultiplied:
-                _premult->setValue(true);
-                break;
-            case eImageUnPreMultiplied:
-                _premult->setValue(false);
-                break;
-            }
-        }
-    }
-    if ( (clipName == _srcBClipName) &&
-         _srcBClip && _srcBClip->isConnected() &&
-         _premultChanged && !_premultChanged->getValue() &&
-         ( args.reason == eChangeUserEdit) ) {
-        if (_defaultUnpremult) {
-            switch ( _srcBClip->getPreMultiplication() ) {
-            case eImageOpaque:
-                _premult->setValue(false);
-                break;
-            case eImagePreMultiplied:
-                _premult->setValue(true);
-                break;
-            case eImageUnPreMultiplied:
-                _premult->setValue(false);
-                break;
-            }
-        }
-    }
-}
-
 PageParamDescriptor*
 CImgOperatorPluginHelperBase::describeInContextBegin(ImageEffectDescriptor &desc,
                                                      ContextEnum /*context*/,

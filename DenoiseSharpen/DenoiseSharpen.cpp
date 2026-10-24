@@ -361,8 +361,6 @@ enum ColorModelEnum
 #define kParamSharpenLuminanceLabel "Sharpen Y Only"
 #define kParamSharpenLuminanceHint "Sharpens luminance only (if colormodel is R'G'B', sharpen only RGB). This avoids color artifacts to appear. Colour sharpness in natural images is not critical for the human eye."
 
-#define kParamPremultChanged "premultChanged"
-
 // Some hosts (e.g. Resolve) may not support normalized defaults (setDefaultCoordinateSystem(eCoordinatesNormalised))
 #define kParamDefaultsNormalised "defaultsNormalised"
 
@@ -821,7 +819,6 @@ public:
         , _mix(NULL)
         , _maskApply(NULL)
         , _maskInvert(NULL)
-        , _premultChanged(NULL)
         , _b3(NULL)
     {
 
@@ -904,9 +901,6 @@ public:
         _sharpenSize = fetchDoubleParam(kParamSharpenSize);
         _sharpenLuminance = fetchBooleanParam(kParamSharpenLuminance);
 
-        _premultChanged = fetchBooleanParam(kParamPremultChanged);
-        assert(_premultChanged);
-
         _b3 = fetchBooleanParam(kParamB3);
 
         // honor kParamDefaultsNormalised
@@ -955,7 +949,6 @@ private:
     virtual bool isIdentity(const IsIdentityArguments &args, Clip * &identityClip, double &identityTime, int& view, std::string& plane) OVERRIDE FINAL;
 
     /** @brief called when a clip has just been changed in some way (a rewire maybe) */
-    virtual void changedClip(const InstanceChangedArgs &args, const std::string &clipName) OVERRIDE FINAL;
     virtual void changedParam(const InstanceChangedArgs &args, const std::string &paramName) OVERRIDE FINAL;
 
     /** @brief The sync private data action, called when the effect needs to sync any private data to persistent parameters */
@@ -1111,7 +1104,6 @@ private:
     DoubleParam* _mix;
     BooleanParam* _maskApply;
     BooleanParam* _maskInvert;
-    BooleanParam* _premultChanged; // set to true the first time the user connects src
     BooleanParam* _b3;
 };
 
@@ -2914,35 +2906,6 @@ DenoiseSharpenPlugin::isIdentity(const IsIdentityArguments &args,
 } // DenoiseSharpenPlugin::isIdentity
 
 void
-DenoiseSharpenPlugin::changedClip(const InstanceChangedArgs &args,
-                                  const std::string &clipName)
-{
-    DBG(cout << "changedClip!\n");
-
-    if ( (clipName == kOfxImageEffectSimpleSourceClipName) &&
-         _srcClip && _srcClip->isConnected() &&
-         !_premultChanged->getValue() &&
-         ( args.reason == eChangeUserEdit) ) {
-        if (_srcClip->getPixelComponents() != ePixelComponentRGBA) {
-            _premult->setValue(false);
-        } else {
-            switch ( _srcClip->getPreMultiplication() ) {
-            case eImageOpaque:
-                _premult->setValue(false);
-                break;
-            case eImagePreMultiplied:
-                _premult->setValue(true);
-                break;
-            case eImageUnPreMultiplied:
-                _premult->setValue(false);
-                break;
-            }
-        }
-    }
-    DBG(cout << "changedClip OK!\n");
-}
-
-void
 DenoiseSharpenPlugin::changedParam(const InstanceChangedArgs &args,
                                    const std::string &paramName)
 {
@@ -2953,8 +2916,6 @@ DenoiseSharpenPlugin::changedParam(const InstanceChangedArgs &args,
            ( paramName == kParamProcessB) ||
            ( paramName == kParamProcessA) ) && (args.reason == eChangeUserEdit) ) {
         updateSecret();
-    } else if ( (paramName == kParamPremult) && (args.reason == eChangeUserEdit) ) {
-        _premultChanged->setValue(true);
     } else if ( (paramName == kParamColorModel) || (paramName == kParamB3) ) {
         updateLabels();
         if (args.reason == eChangeUserEdit) {
@@ -3871,21 +3832,6 @@ DenoiseSharpenPluginFactory::describeInContext(ImageEffectDescriptor &desc,
 
     ofxsPremultDescribeParams(desc, page);
     ofxsMaskMixDescribeParams(desc, page);
-
-    {
-        BooleanParamDescriptor* param = desc.defineBooleanParam(kParamPremultChanged);
-        param->setDefault(false);
-        param->setIsSecretAndDisabled(true);
-        param->setAnimates(false);
-        param->setEvaluateOnChange(false);
-        if (group) {
-            // coverity[dead_error_line]
-            param->setParent(*group);
-        }
-        if (page) {
-            page->addChild(*param);
-        }
-    }
 
     // Some hosts (e.g. Resolve) may not support normalized defaults (setDefaultCoordinateSystem(eCoordinatesNormalised))
     if (!gHostSupportsDefaultCoordinateSystem) {
