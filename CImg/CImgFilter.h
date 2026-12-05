@@ -250,8 +250,6 @@ public:
                                bool isFilter /* = true*/);
 
 
-    virtual void changedClip(const OFX::InstanceChangedArgs &args, const std::string &clipName) OVERRIDE;
-    virtual void changedParam(const OFX::InstanceChangedArgs &args, const std::string &paramName) OVERRIDE;
     static OFX::PageParamDescriptor* describeInContextBegin(bool sourceIsOptional,
                                                             OFX::ImageEffectDescriptor &desc,
                                                             OFX::ContextEnum context,
@@ -355,7 +353,6 @@ protected:
     bool _supportsMultiResolution;
     bool _supportsRenderScale;
     bool _defaultUnpremult; //!< unpremult by default
-    OFX::BooleanParam* _premultChanged; // set to true the when user changes premult
 };
 
 template <class Params, bool sourceIsOptional>

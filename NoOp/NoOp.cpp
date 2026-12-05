@@ -70,14 +70,6 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
 #define kParamSupportsTilesLabel "Supports Tiles"
 #define kParamSupportsTilesHint "Does the plugin support image tiling, i.e. rendering only a subset of the full region of definition? Only supported on OpenFX 1.4 hosts."
 
-#define kParamSetPremult "setPremult"
-#define kParamSetPremultLabel "Set Premultiplication"
-#define kParamSetPremultHint "Set the premultiplication state of the output clip, without modifying the raw content. Use the Premult or UnPremult plu-gins to affect the content."
-
-#define kParamOutputPremult "outputPremult"
-#define kParamOutputPremultLabel "Output Premultiplication"
-#define kParamOutputPremultHint "Premultiplication state of the output clip."
-
 #define kParamSetFieldOrder "setFieldOrder"
 #define kParamSetFieldOrderLabel "Set Field Order"
 #define kParamSetFieldOrderHint "Set the field order state of the output clip, without modifying the raw content."
@@ -126,8 +118,6 @@ public:
         , _srcClip(NULL)
         , _forceCopy(NULL)
         , _supportsTiles(NULL)
-        , _setPremult(NULL)
-        , _premult(NULL)
         , _setFieldOrder(NULL)
         , _fieldOrder(NULL)
 #ifdef OFX_EXTENSIONS_NATRON
@@ -153,9 +143,7 @@ public:
         if ( hostDescription.APIVersionMajor > 1 || (hostDescription.APIVersionMajor == 1 && hostDescription.APIVersionMinor >= 4) ) {
             _supportsTiles = fetchBooleanParam(kParamSupportsTiles);
         }
-        _setPremult = fetchBooleanParam(kParamSetPremult);
-        _premult = fetchChoiceParam(kParamOutputPremult);
-        assert(_forceCopy && _setPremult && _premult);
+        assert(_forceCopy);
 
         if (hostDescription.supportsSetableFielding) {
             _setFieldOrder = fetchBooleanParam(kParamSetFieldOrder);
@@ -241,7 +229,6 @@ private:
     {
         const ImageEffectHostDescription &hostDescription = *getImageEffectHostDescription();
 
-        _premult->setEnabled( _setPremult->getValue() );
         if (hostDescription.supportsSetableFielding) {
             _fieldOrder->setEnabled( _setFieldOrder->getValue() );
         }
@@ -278,8 +265,6 @@ private:
     Clip *_srcClip;
     BooleanParam *_forceCopy;
     BooleanParam *_supportsTiles;
-    BooleanParam *_setPremult;
-    ChoiceParam *_premult;
     BooleanParam *_setFieldOrder;
     ChoiceParam *_fieldOrder;
 #ifdef OFX_EXTENSIONS_NATRON
@@ -591,8 +576,6 @@ NoOpPlugin::changedParam(const InstanceChangedArgs &args,
     if (paramName == kParamSupportsTiles) {
         bool supportsTiles = _supportsTiles->getValueAtTime(args.time);
         setSupportsTiles(supportsTiles);
-    } else if (paramName == kParamSetPremult) {
-        updateVisibility();
     } else if (paramName == kParamSetFieldOrder) {
         updateVisibility();
     } else if (paramName == kParamSetFieldOrder) {
@@ -778,14 +761,6 @@ NoOpPlugin::changedParam(const InstanceChangedArgs &args,
 void
 NoOpPlugin::getClipPreferences(ClipPreferencesSetter &clipPreferences)
 {
-    // set the premultiplication of _dstClip
-    bool setPremult = _setPremult->getValue();
-
-    if (setPremult) {
-        PreMultiplicationEnum premult = (PreMultiplicationEnum)_premult->getValue();
-
-        clipPreferences.setOutputPremultiplication(premult);
-    }
     if (_setFieldOrder) {
         // set the field order of _dstClip
         bool setFieldOrder = _setFieldOrder->getValue();
@@ -971,38 +946,6 @@ NoOpPluginFactory::describeInContext(ImageEffectDescriptor &desc,
         param->setHint(kParamSupportsTilesHint);
         param->setDefault(true);
         param->setAnimates(false);
-        if (page) {
-            page->addChild(*param);
-        }
-    }
-
-    //// setPremult
-    {
-        BooleanParamDescriptor* param = desc.defineBooleanParam(kParamSetPremult);
-        param->setLabel(kParamSetPremultLabel);
-        param->setHint(kParamSetPremultHint);
-        param->setDefault(false);
-        param->setAnimates(false);
-        desc.addClipPreferencesSlaveParam(*param);
-        if (page) {
-            page->addChild(*param);
-        }
-    }
-
-    //// premult
-    {
-        ChoiceParamDescriptor* param = desc.defineChoiceParam(kParamOutputPremult);
-        param->setLabel(kParamOutputPremultLabel);
-        param->setHint(kParamOutputPremultHint);
-        assert(param->getNOptions() == eImageOpaque);
-        param->appendOption( premultString(eImageOpaque) );
-        assert(param->getNOptions() == eImagePreMultiplied);
-        param->appendOption( premultString(eImagePreMultiplied) );
-        assert(param->getNOptions() == eImageUnPreMultiplied);
-        param->appendOption( premultString(eImageUnPreMultiplied) );
-        param->setDefault(eImagePreMultiplied); // images should be premultiplied in a compositing context
-        param->setAnimates(false);
-        desc.addClipPreferencesSlaveParam(*param);
         if (page) {
             page->addChild(*param);
         }

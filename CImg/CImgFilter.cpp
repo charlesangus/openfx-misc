@@ -31,8 +31,6 @@ pthread_once_t tls::gImageEffect_once = PTHREAD_ONCE_INIT;
 #endif
 
 
-#define kParamPremultChanged "premultChanged"
-
 #ifdef OFX_EXTENSIONS_NATRON
 #define kParamProcessR kNatronOfxParamProcessR
 #define kParamProcessRLabel kNatronOfxParamProcessRLabel
@@ -88,7 +86,6 @@ CImgFilterPluginHelperBase::CImgFilterPluginHelperBase(OfxImageEffectHandle hand
     , _supportsMultiResolution(getImageEffectHostDescription()->supportsMultiResolution && supportsMultiResolution)
     , _supportsRenderScale(supportsRenderScale)
     , _defaultUnpremult(defaultUnpremult)
-    , _premultChanged(NULL)
 {
     _dstClip = fetchClip(kOfxImageEffectOutputClipName);
     assert( _dstClip && (!_dstClip->isConnected() || _dstClip->getPixelComponents() == ePixelComponentRGB ||
@@ -118,46 +115,6 @@ CImgFilterPluginHelperBase::CImgFilterPluginHelperBase(OfxImageEffectHandle hand
     _maskApply = ( ofxsMaskIsAlwaysConnected( OFX::getImageEffectHostDescription() ) && paramExists(kParamMaskApply) ) ? fetchBooleanParam(kParamMaskApply) : 0;
     _maskInvert = fetchBooleanParam(kParamMaskInvert);
     assert(_mix && _maskInvert);
-    if ( paramExists(kParamPremultChanged) ) {
-        _premultChanged = fetchBooleanParam(kParamPremultChanged);
-        assert(_premultChanged);
-    }
-}
-
-void
-CImgFilterPluginHelperBase::changedClip(const InstanceChangedArgs &args,
-                                        const std::string &clipName)
-{
-    if ( (clipName == kOfxImageEffectSimpleSourceClipName) &&
-         _srcClip && _srcClip->isConnected() &&
-         ( args.reason == eChangeUserEdit) ) {
-        if ( _defaultUnpremult && _premult && _premultChanged && !_premultChanged->getValue() ) {
-            if (_srcClip->getPixelComponents() != ePixelComponentRGBA) {
-                _premult->setValue(false);
-            } else {
-                switch ( _srcClip->getPreMultiplication() ) {
-                case eImageOpaque:
-                    _premult->setValue(false);
-                    break;
-                case eImagePreMultiplied:
-                    _premult->setValue(true);
-                    break;
-                case eImageUnPreMultiplied:
-                    _premult->setValue(false);
-                    break;
-                }
-            }
-        }
-    }
-}
-
-void
-CImgFilterPluginHelperBase::changedParam(const InstanceChangedArgs &args,
-                                         const std::string &paramName)
-{
-    if ( (paramName == kParamPremult) && (args.reason == eChangeUserEdit) && _premultChanged ) {
-        _premultChanged->setValue(true);
-    }
 }
 
 PageParamDescriptor*
@@ -286,17 +243,6 @@ CImgFilterPluginHelperBase::describeInContextEnd(ImageEffectDescriptor &desc,
         ofxsPremultDescribeParams(desc, page);
     }
     ofxsMaskMixDescribeParams(desc, page);
-
-    if (hasUnpremult) {
-        BooleanParamDescriptor* param = desc.defineBooleanParam(kParamPremultChanged);
-        param->setDefault(false);
-        param->setIsSecretAndDisabled(true);
-        param->setAnimates(false);
-        param->setEvaluateOnChange(false);
-        if (page) {
-            page->addChild(*param);
-        }
-    }
 }
 
 /* set up and run a copy processor */
