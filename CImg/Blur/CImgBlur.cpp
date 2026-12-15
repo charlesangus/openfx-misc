@@ -18,7 +18,7 @@
  * ***** END LICENSE BLOCK ***** */
 
 /*
- * OFX CImgBlur and CImgLaplacian plugins.
+ * OFX ChromaBlurCImg and ErodeBlurCImg plugins.
  */
 
 #include <memory>
@@ -3034,34 +3034,6 @@ CImgBlurPluginFactory<majorVersion>::createInstance(OfxImageEffectHandle handle,
 }
 
 //
-// CImgLaplacianPluginFactory
-//
-mDeclarePluginFactoryVersioned(CImgLaplacianPluginFactory, {ofxsThreadSuiteCheck();}, {});
-
-template<unsigned int majorVersion>
-void
-CImgLaplacianPluginFactory<majorVersion>::describe(ImageEffectDescriptor& desc)
-{
-    return CImgBlurPlugin::describe(desc, this->getMajorVersion(), this->getMinorVersion(), eBlurPluginLaplacian);
-}
-
-template<unsigned int majorVersion>
-void
-CImgLaplacianPluginFactory<majorVersion>::describeInContext(ImageEffectDescriptor& desc,
-                                                            ContextEnum context)
-{
-    return CImgBlurPlugin::describeInContext(desc, context, this->getMajorVersion(), this->getMinorVersion(), eBlurPluginLaplacian);
-}
-
-template<unsigned int majorVersion>
-ImageEffect*
-CImgLaplacianPluginFactory<majorVersion>::createInstance(OfxImageEffectHandle handle,
-                                                         ContextEnum /*context*/)
-{
-    return new CImgBlurPlugin(handle, eBlurPluginLaplacian);
-}
-
-//
 // CImgChromaBlurPluginFactory
 //
 mDeclarePluginFactoryVersioned(CImgChromaBlurPluginFactory, {ofxsThreadSuiteCheck();}, {});
@@ -3087,34 +3059,6 @@ CImgChromaBlurPluginFactory<majorVersion>::createInstance(OfxImageEffectHandle h
                                                           ContextEnum /*context*/)
 {
     return new CImgBlurPlugin(handle, eBlurPluginChromaBlur);
-}
-
-//
-// CImgBloomPluginFactory
-//
-mDeclarePluginFactoryVersioned(CImgBloomPluginFactory, {ofxsThreadSuiteCheck();}, {});
-
-template<unsigned int majorVersion>
-void
-CImgBloomPluginFactory<majorVersion>::describe(ImageEffectDescriptor& desc)
-{
-    return CImgBlurPlugin::describe(desc, this->getMajorVersion(), this->getMinorVersion(), eBlurPluginBloom);
-}
-
-template<unsigned int majorVersion>
-void
-CImgBloomPluginFactory<majorVersion>::describeInContext(ImageEffectDescriptor& desc,
-                                                        ContextEnum context)
-{
-    return CImgBlurPlugin::describeInContext(desc, context, this->getMajorVersion(), this->getMinorVersion(), eBlurPluginBloom);
-}
-
-template<unsigned int majorVersion>
-ImageEffect*
-CImgBloomPluginFactory<majorVersion>::createInstance(OfxImageEffectHandle handle,
-                                                     ContextEnum /*context*/)
-{
-    return new CImgBlurPlugin(handle, eBlurPluginBloom);
 }
 
 //
@@ -3146,90 +3090,6 @@ CImgErodeBlurPluginFactory<majorVersion>::createInstance(OfxImageEffectHandle ha
 }
 
 //
-// CImgSharpenPluginFactory
-//
-mDeclarePluginFactoryVersioned(CImgSharpenPluginFactory, {ofxsThreadSuiteCheck();}, {});
-
-template<unsigned int majorVersion>
-void
-CImgSharpenPluginFactory<majorVersion>::describe(ImageEffectDescriptor& desc)
-{
-    return CImgBlurPlugin::describe(desc, this->getMajorVersion(), this->getMinorVersion(), eBlurPluginSharpen);
-}
-
-template<unsigned int majorVersion>
-void
-CImgSharpenPluginFactory<majorVersion>::describeInContext(ImageEffectDescriptor& desc,
-                                                          ContextEnum context)
-{
-    return CImgBlurPlugin::describeInContext(desc, context, this->getMajorVersion(), this->getMinorVersion(), eBlurPluginSharpen);
-}
-
-template<unsigned int majorVersion>
-ImageEffect*
-CImgSharpenPluginFactory<majorVersion>::createInstance(OfxImageEffectHandle handle,
-                                                       ContextEnum /*context*/)
-{
-    return new CImgBlurPlugin(handle, eBlurPluginSharpen);
-}
-
-//
-// CImgSoftenPluginFactory
-//
-mDeclarePluginFactoryVersioned(CImgSoftenPluginFactory, {ofxsThreadSuiteCheck();}, {});
-
-template<unsigned int majorVersion>
-void
-CImgSoftenPluginFactory<majorVersion>::describe(ImageEffectDescriptor& desc)
-{
-    return CImgBlurPlugin::describe(desc, this->getMajorVersion(), this->getMinorVersion(), eBlurPluginSoften);
-}
-
-template<unsigned int majorVersion>
-void
-CImgSoftenPluginFactory<majorVersion>::describeInContext(ImageEffectDescriptor& desc,
-                                                         ContextEnum context)
-{
-    return CImgBlurPlugin::describeInContext(desc, context, this->getMajorVersion(), this->getMinorVersion(), eBlurPluginSoften);
-}
-
-template<unsigned int majorVersion>
-ImageEffect*
-CImgSoftenPluginFactory<majorVersion>::createInstance(OfxImageEffectHandle handle,
-                                                      ContextEnum /*context*/)
-{
-    return new CImgBlurPlugin(handle, eBlurPluginSoften);
-}
-
-//
-// CImgEdgeExtendPluginFactory
-//
-mDeclarePluginFactoryVersioned(CImgEdgeExtendPluginFactory, {ofxsThreadSuiteCheck();}, {});
-
-template<unsigned int majorVersion>
-void
-CImgEdgeExtendPluginFactory<majorVersion>::describe(ImageEffectDescriptor& desc)
-{
-    return CImgBlurPlugin::describe(desc, this->getMajorVersion(), this->getMinorVersion(), eBlurPluginEdgeExtend);
-}
-
-template<unsigned int majorVersion>
-void
-CImgEdgeExtendPluginFactory<majorVersion>::describeInContext(ImageEffectDescriptor& desc,
-                                                         ContextEnum context)
-{
-    return CImgBlurPlugin::describeInContext(desc, context, this->getMajorVersion(), this->getMinorVersion(), eBlurPluginEdgeExtend);
-}
-
-template<unsigned int majorVersion>
-ImageEffect*
-CImgEdgeExtendPluginFactory<majorVersion>::createInstance(OfxImageEffectHandle handle,
-                                                      ContextEnum /*context*/)
-{
-    return new CImgBlurPlugin(handle, eBlurPluginEdgeExtend);
-}
-
-//
 // CImgEdgeDetectPluginFactory
 //
 mDeclarePluginFactoryVersioned(CImgEdgeDetectPluginFactory, {ofxsThreadSuiteCheck();}, {});
@@ -3258,28 +3118,14 @@ CImgEdgeDetectPluginFactory<majorVersion>::createInstance(OfxImageEffectHandle h
 }
 
 
-// Declare old versions for backward compatibility.
-// They have default for processAlpha set to false
-static CImgLaplacianPluginFactory<3> oldp2(kPluginIdentifierLaplacian, 0);
+// Declare the old version for backward compatibility.
+// It has default for processAlpha set to false
 static CImgChromaBlurPluginFactory<3> oldp3(kPluginIdentifierChromaBlur, 0);
-static CImgBloomPluginFactory<3> oldp4(kPluginIdentifierBloom, 0);
-mRegisterPluginFactoryInstance(oldp2)
 mRegisterPluginFactoryInstance(oldp3)
-mRegisterPluginFactoryInstance(oldp4)
 
-static CImgLaplacianPluginFactory<kPluginVersionMajor> p2(kPluginIdentifierLaplacian, kPluginVersionMinor);
 static CImgChromaBlurPluginFactory<kPluginVersionMajor> p3(kPluginIdentifierChromaBlur, kPluginVersionMinor);
-static CImgBloomPluginFactory<kPluginVersionMajor> p4(kPluginIdentifierBloom, kPluginVersionMinor);
 static CImgErodeBlurPluginFactory<kPluginVersionMajor> p5(kPluginIdentifierErodeBlur, kPluginVersionMinor);
-static CImgSharpenPluginFactory<kPluginVersionMajor> p6(kPluginIdentifierSharpen, kPluginVersionMinor);
-static CImgSoftenPluginFactory<kPluginVersionMajor> p7(kPluginIdentifierSoften, kPluginVersionMinor);
-static CImgEdgeExtendPluginFactory<kPluginVersionMajor> p8(kPluginIdentifierEdgeExtend, kPluginVersionMinor);
-mRegisterPluginFactoryInstance(p2)
 mRegisterPluginFactoryInstance(p3)
-mRegisterPluginFactoryInstance(p4)
 mRegisterPluginFactoryInstance(p5)
-mRegisterPluginFactoryInstance(p6)
-mRegisterPluginFactoryInstance(p7)
-mRegisterPluginFactoryInstance(p8)
 
 OFXS_NAMESPACE_ANONYMOUS_EXIT

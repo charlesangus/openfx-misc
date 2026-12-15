@@ -3,9 +3,7 @@ SUBDIRS = Misc Shadertoy
 SUBDIRS_NOMULTI = \
 TimeBuffer \
 Add \
-AdjustRoD \
 Anaglyph \
-AppendClip \
 Card3D \
 CheckerBoard \
 ChromaKeyer \
@@ -14,65 +12,35 @@ ClipTest \
 ColorBars \
 ColorCorrect \
 ColorLookup \
-ColorMatrix \
-ColorSuppress \
-ColorTransform \
-ColorWheel \
 Constant \
 ContactSheet \
 CopyRectangle \
-CornerPin \
 Crop \
 Deinterlace \
 DenoiseSharpen \
-Despill \
-Difference \
 Dissolve \
-FrameBlend \
-FrameHold \
-FrameRange \
 Gamma \
-GodRays \
 Grade \
-HSVTool \
-HueCorrect \
-Distortion \
 ImageStatistics \
 Invert \
 JoinViews \
 Keyer \
-KeyMix \
 LayerContactSheet \
-Log2Lin \
 MatteMonitor \
 Merge \
-Mirror \
 Multiply \
 MixViews \
 NoOp \
 OneView \
 PIK \
-PLogLin \
 Position \
-Premult \
-Radial \
-Ramp \
-Rand \
 ReConverge \
-Rectangle \
 Reformat \
-Retime \
 Roto \
 Saturation \
 SideBySide \
-SlitScan \
 SpriteSheet \
-Switch \
-TimeBlur \
-TimeDissolve \
-TimeOffset \
 TrackerPM \
-Transform \
 VectorToColor
 
 TESTS ?= 0
@@ -92,19 +60,13 @@ ifneq ($(HAVE_CIMG),0)
 # add plugins which may use CImg here
   SUBDIRS += CImg
   SUBDIRS_NOMULTI += \
-CImg/Bilateral \
 CImg/Blur \
 CImg/Denoise \
 CImg/Equalize \
 CImg/Erode \
 CImg/ErodeSmooth \
 CImg/Expression \
-CImg/Guided \
 CImg/HistEQ \
-CImg/Median \
-CImg/Noise \
-CImg/Plasma \
-CImg/RollingGuidance \
 CImg/SharpenInvDiff \
 CImg/SharpenShock \
 CImg/Smooth \
