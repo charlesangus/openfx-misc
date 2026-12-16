@@ -4,7 +4,7 @@ OpenFX-Misc [![GPL2 License](http://img.shields.io/:license-gpl2-blue.svg?style=
 Miscellaneous OFX / OpenFX / Open Effects plugins.
 
 These plugins were primarily developped for
-[Nucleon](http://nucleon.inria.fr), but may be used with other
+[Nucleon](https://opennucleon.github.io/), but may be used with other
 [OpenFX](http://openeffects.org) hosts.
 
 More information about OpenFX Hosts, OpenFX Plugins (commercial or
@@ -214,7 +214,7 @@ Notes & Caveats
 
 ### What does the Roto plugin do?
 
-If you use the Roto plugin in any other host than [Nucleon](http://nucleon.inria.fr), you will notice that it doesn't do much. Its role is just to provide an entry point for a host-based rotoscoping tool, which provides a roto mask to this plugin.
+If you use the Roto plugin in any other host than [Nucleon](https://opennucleon.github.io/), you will notice that it doesn't do much. Its role is just to provide an entry point for a host-based rotoscoping tool, which provides a roto mask to this plugin.
 
 ### The default parameters are too small on DaVinci Resolve
 
