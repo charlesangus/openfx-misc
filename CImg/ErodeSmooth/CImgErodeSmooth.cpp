@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -61,7 +61,7 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
 #define kPluginIdentifier    "net.sf.cimg.CImgErodeSmooth"
 // History:
 // version 1.0: initial version
-// version 2.0: use kNatronOfxParamProcess* parameters
+// version 2.0: use kNucleonOfxParamProcess* parameters
 #define kPluginVersionMajor 2 // Incrementing this number means that you have broken backwards compatibility of the plug-in.
 #define kPluginVersionMinor 0 // Increment this when you have fixed a bug or made it faster.
 
@@ -350,11 +350,11 @@ public:
         assert(_filter);
         _expandRoD = fetchBooleanParam(kParamExpandRoD);
         assert(_expandRoD);
-        // On Natron, hide the uniform parameter if it is false and not animated,
-        // since uniform scaling is easy through Natron's GUI.
+        // On Nucleon, hide the uniform parameter if it is false and not animated,
+        // since uniform scaling is easy through Nucleon's GUI.
         // The parameter is kept for backward compatibility.
         // Fixes https://github.com/MrKepzie/Natron/issues/1204
-        if ( getImageEffectHostDescription()->isNatron &&
+        if ( getImageEffectHostDescription()->isNucleon &&
              !_uniform->getValue() &&
              ( _uniform->getNumKeys() == 0) ) {
             _uniform->setIsSecretAndDisabled(true);
@@ -668,9 +668,9 @@ CImgErodeSmoothPluginFactory::describeInContext(ImageEffectDescriptor& desc,
         BooleanParamDescriptor *param = desc.defineBooleanParam(kParamUniform);
         param->setLabel(kParamUniformLabel);
         param->setHint(kParamUniformHint);
-        // uniform parameter is false by default on Natron
+        // uniform parameter is false by default on Nucleon
         // https://github.com/MrKepzie/Natron/issues/1204
-        param->setDefault(!getImageEffectHostDescription()->isNatron);
+        param->setDefault(!getImageEffectHostDescription()->isNucleon);
         if (page) {
             page->addChild(*param);
         }

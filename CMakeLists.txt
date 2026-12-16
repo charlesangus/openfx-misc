@@ -1,5 +1,5 @@
 # ***** BEGIN LICENSE BLOCK *****
-# This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+# This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
 # Copyright (C) 2013-2018 INRIA
 #
 # openfx-misc is free software: you can redistribute it and/or modify
@@ -106,7 +106,7 @@ FILE(GLOB SUPPORT_SOURCES
 )
 
 #ADD_LIBRARY(Support STATIC )
-#TARGET_COMPILE_DEFINITIONS(Support PRIVATE OFX_SUPPORTS_OPENGLRENDER OFX_EXTENSIONS_TUTTLE OFX_EXTENSIONS_NUKE OFX_EXTENSIONS_NATRON OFX_EXTENSIONS_VEGAS NOMINMAX)
+#TARGET_COMPILE_DEFINITIONS(Support PRIVATE OFX_SUPPORTS_OPENGLRENDER OFX_EXTENSIONS_TUTTLE OFX_EXTENSIONS_NUKE OFX_EXTENSIONS_NUCLEON OFX_EXTENSIONS_VEGAS NOMINMAX)
 
 FILE(GLOB MISC_SOURCES
   "Anaglyph/*.cpp"
@@ -172,8 +172,8 @@ FILE(GLOB MISC_RESOURCES
   "OneView/net.sf.openfx.oneViewPlugin.svg"
   "PIK/net.sf.openfx.PIK.png"
   "PIK/net.sf.openfx.PIK.svg"
-  "PIK/fr.inria.PIKColor.png"
-  "PIK/fr.inria.PIKColor.svg"
+  "PIK/io.github.opennucleon.PIKColor.png"
+  "PIK/io.github.opennucleon.PIKColor.svg"
   "PIK/PIKColor.gizmo"
   "PIK/PIKColor.py"
   "Roto/net.sf.openfx.RotoPlugin.png"
@@ -202,7 +202,7 @@ elseif(${CMAKE_SYSTEM_NAME} STREQUAL "FreeBSD" OR ${CMAKE_SYSTEM_NAME} STREQUAL 
     set_target_properties(Misc PROPERTIES INSTALL_RPATH "$ORIGIN/../../Libraries")
 endif()
 
-TARGET_COMPILE_DEFINITIONS(Misc PRIVATE OFX_EXTENSIONS_VEGAS OFX_EXTENSIONS_NUKE OFX_EXTENSIONS_NATRON OFX_EXTENSIONS_TUTTLE OFX_SUPPORTS_OPENGLRENDER NOMINMAX)
+TARGET_COMPILE_DEFINITIONS(Misc PRIVATE OFX_EXTENSIONS_VEGAS OFX_EXTENSIONS_NUKE OFX_EXTENSIONS_NUCLEON OFX_EXTENSIONS_TUTTLE OFX_SUPPORTS_OPENGLRENDER NOMINMAX)
 #TARGET_LINK_LIBRARIES(Misc Support ${OPENGL_gl_LIBRARY})
 TARGET_LINK_LIBRARIES(Misc ${OPENGL_gl_LIBRARY})
 
@@ -246,8 +246,8 @@ FILE(GLOB CIMG_RESOURCES
   "CImg/Blur/net.sf.cimg.CImgChromaBlur.svg"
   "CImg/Blur/eu.cimg.EdgeDetect.png"
   "CImg/Blur/eu.cimg.EdgeDetect.svg"
-  "CImg/Blur/fr.inria.EdgeBlur.png"
-  "CImg/Blur/fr.inria.EdgeBlur.svg"
+  "CImg/Blur/io.github.opennucleon.EdgeBlur.png"
+  "CImg/Blur/io.github.opennucleon.EdgeBlur.svg"
   "CImg/Denoise/net.sf.cimg.CImgDenoise.png"
   "CImg/Denoise/net.sf.cimg.CImgDenoise.svg"
   "CImg/Equalize/net.sf.cimg.CImgEqualize.png"
@@ -284,7 +284,7 @@ else()
     set_target_properties(CImg PROPERTIES INSTALL_RPATH "$ORIGIN/../../Libraries")
 endif()
 
-TARGET_COMPILE_DEFINITIONS(CImg PRIVATE OFX_EXTENSIONS_VEGAS OFX_EXTENSIONS_NUKE OFX_EXTENSIONS_NATRON OFX_EXTENSIONS_TUTTLE OFX_SUPPORTS_OPENGLRENDER NOMINMAX)
+TARGET_COMPILE_DEFINITIONS(CImg PRIVATE OFX_EXTENSIONS_VEGAS OFX_EXTENSIONS_NUKE OFX_EXTENSIONS_NUCLEON OFX_EXTENSIONS_TUTTLE OFX_SUPPORTS_OPENGLRENDER NOMINMAX)
 #TARGET_LINK_LIBRARIES(CImg Support)
 TARGET_LINK_LIBRARIES(CImg)
 

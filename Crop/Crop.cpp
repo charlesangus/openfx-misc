@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -56,7 +56,7 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
 #define kParamReformat "reformat"
 #define kParamReformatLabel "Reformat"
 #define kParamReformatHint "Translates the bottom left corner of the crop rectangle to be in (0,0)."
-#define kParamReformatHintExtraNatron " This sets the output format only if 'Format' or 'Project' is selected as the output Extend. In order to actually change the format of this image stream for other Extent choices, feed the output of this node to a either a NoOp node which sets the proper format, or a Reformat node with the same extent and with 'Resize Type' set to None and 'Center' unchecked. The reason is that the Crop size may be animated, but the output format can not be animated."
+#define kParamReformatHintExtraNucleon " This sets the output format only if 'Format' or 'Project' is selected as the output Extend. In order to actually change the format of this image stream for other Extent choices, feed the output of this node to a either a NoOp node which sets the proper format, or a Reformat node with the same extent and with 'Resize Type' set to None and 'Center' unchecked. The reason is that the Crop size may be animated, but the output format can not be animated."
 #define kParamReformatDefault false
 
 #define kParamIntersect "intersect"
@@ -616,7 +616,7 @@ CropPlugin::render(const RenderArguments &args)
         renderInternal<4>(args, dstBitDepth);
     } else if (dstComponents == ePixelComponentRGB) {
         renderInternal<3>(args, dstBitDepth);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     } else if (dstComponents == ePixelComponentXY) {
         renderInternal<2>(args, dstBitDepth);
 #endif
@@ -733,7 +733,7 @@ CropPlugin::getClipPreferences(ClipPreferencesSetter &clipPreferences)
         if (par != 0.) {
             clipPreferences.setPixelAspectRatio(*_dstClip, par);
         }
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         if ( !Coords::rectIsEmpty(pixelFormat) ) {
             clipPreferences.setOutputFormat(pixelFormat);
         }
@@ -844,7 +844,7 @@ CropPluginFactory::describe(ImageEffectDescriptor &desc)
     // ask the host to render all planes
     desc.setPassThroughForNotProcessedPlanes(ePassThroughLevelRenderAllRequestedPlanes);
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     desc.setChannelSelector(ePixelComponentNone);
 #endif
 }
@@ -868,7 +868,7 @@ CropPluginFactory::describeInContext(ImageEffectDescriptor &desc,
 
     srcClip->addSupportedComponent(ePixelComponentRGBA);
     srcClip->addSupportedComponent(ePixelComponentRGB);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     srcClip->addSupportedComponent(ePixelComponentXY);
 #endif
     srcClip->addSupportedComponent(ePixelComponentAlpha);
@@ -880,7 +880,7 @@ CropPluginFactory::describeInContext(ImageEffectDescriptor &desc,
     ClipDescriptor *dstClip = desc.defineClip(kOfxImageEffectOutputClipName);
     dstClip->addSupportedComponent(ePixelComponentRGBA);
     dstClip->addSupportedComponent(ePixelComponentRGB);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     dstClip->addSupportedComponent(ePixelComponentXY);
 #endif
     dstClip->addSupportedComponent(ePixelComponentAlpha);
@@ -918,7 +918,7 @@ CropPluginFactory::describeInContext(ImageEffectDescriptor &desc,
     {
         BooleanParamDescriptor* param = desc.defineBooleanParam(kParamReformat);
         param->setLabel(kParamReformatLabel);
-        param->setHint( std::string(kParamReformatHint) + (getImageEffectHostDescription()->isNatron ? kParamReformatHintExtraNatron : "") );
+        param->setHint( std::string(kParamReformatHint) + (getImageEffectHostDescription()->isNucleon ? kParamReformatHintExtraNucleon : "") );
         param->setDefault(kParamReformatDefault);
         param->setAnimates(false);
         param->setLayoutHint(eLayoutHintNoNewLine, 1);

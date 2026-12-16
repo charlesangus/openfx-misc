@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -330,12 +330,12 @@ TestRenderPlugin<supportsTiles, supportsMultiResolution, supportsRenderScale>::s
                 assert(srcRod.x1 == srcBounds.x1);
                 assert(srcRod.x2 == srcBounds.x2);
                 assert(srcRod.y1 == srcBounds.y1);
-                assert(srcRod.y2 == srcBounds.y2); // crashes on Natron if kSupportsTiles=0 & kSupportsMultiResolution=1
+                assert(srcRod.y2 == srcBounds.y2); // crashes on Nucleon if kSupportsTiles=0 & kSupportsMultiResolution=1
             }
             assert(dstRod.x1 == dstBounds.x1);
             assert(dstRod.x2 == dstBounds.x2);
             assert(dstRod.y1 == dstBounds.y1);
-            assert(dstRod.y2 == dstBounds.y2); // crashes on Natron if kSupportsTiles=0 & kSupportsMultiResolution=1
+            assert(dstRod.y2 == dstBounds.y2); // crashes on Nucleon if kSupportsTiles=0 & kSupportsMultiResolution=1
         }
         if (!supportsMultiResolution) {
             // http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPropSupportsMultiResolution
@@ -348,7 +348,7 @@ TestRenderPlugin<supportsTiles, supportsMultiResolution, supportsRenderScale>::s
                 assert(srcRod.x1 == dstRod.x1);
                 assert(srcRod.x2 == dstRod.x2);
                 assert(srcRod.y1 == dstRod.y1);
-                assert(srcRod.y2 == dstRod.y2); // crashes on Natron if kSupportsMultiResolution=0
+                assert(srcRod.y2 == dstRod.y2); // crashes on Nucleon if kSupportsMultiResolution=0
             }
         }
     }
@@ -434,7 +434,7 @@ TestRenderPlugin<supportsTiles, supportsMultiResolution, supportsRenderScale>::r
         renderInternal<4>(args, dstBitDepth);
     } else if (dstComponents == ePixelComponentRGB) {
         renderInternal<3>(args, dstBitDepth);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     } else if (dstComponents == ePixelComponentXY) {
         renderInternal<2>(args, dstBitDepth);
 #endif
@@ -678,7 +678,7 @@ TestRenderPlugin<supportsTiles, supportsMultiResolution, supportsRenderScale>::c
             oss << (c.isConnected() ? "connected" : "not connected");
             oss << "\n";
             oss << (c.hasContinuousSamples() ? "continuous samples" : "discontinuous samples");
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
             oss << "\nformat: ";
             OfxRectI format;
             c.getFormat(format);
@@ -737,7 +737,7 @@ TestRenderPlugin<supportsTiles, supportsMultiResolution, supportsRenderScale>::c
             oss << (c.isConnected() ? "connected" : "not connected");
             oss << "\n";
             oss << (c.hasContinuousSamples() ? "continuous samples" : "discontinuous samples");
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
             oss << "\nformat: ";
             OfxRectI format;
             c.getFormat(format);
@@ -861,7 +861,7 @@ TestRenderPluginFactory<supportsTiles, supportsMultiResolution, supportsRenderSc
 
     srcClip->addSupportedComponent(ePixelComponentRGBA);
     srcClip->addSupportedComponent(ePixelComponentRGB);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     srcClip->addSupportedComponent(ePixelComponentXY);
 #endif
     srcClip->addSupportedComponent(ePixelComponentAlpha);
@@ -873,7 +873,7 @@ TestRenderPluginFactory<supportsTiles, supportsMultiResolution, supportsRenderSc
     ClipDescriptor *dstClip = desc.defineClip(kOfxImageEffectOutputClipName);
     dstClip->addSupportedComponent(ePixelComponentRGBA);
     dstClip->addSupportedComponent(ePixelComponentRGB);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     dstClip->addSupportedComponent(ePixelComponentXY);
 #endif
     dstClip->addSupportedComponent(ePixelComponentAlpha);

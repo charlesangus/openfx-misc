@@ -37,8 +37,8 @@ Blur/net.sf.cimg.CImgChromaBlur.png \
 Blur/net.sf.cimg.CImgChromaBlur.svg \
 Blur/eu.cimg.EdgeDetect.png \
 Blur/eu.cimg.EdgeDetect.svg \
-Blur/fr.inria.EdgeBlur.png \
-Blur/fr.inria.EdgeBlur.svg \
+Blur/io.github.opennucleon.EdgeBlur.png \
+Blur/io.github.opennucleon.EdgeBlur.svg \
 Denoise/net.sf.cimg.CImgDenoise.png \
 Denoise/net.sf.cimg.CImgDenoise.svg \
 Equalize/net.sf.cimg.CImgEqualize.png \

@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -277,7 +277,7 @@ namespace Shadertoy {
     "\n" \
     "To better understand how to modify a Shadertoy for OpenFX, let use take the simple Gaussian blur https://www.shadertoy.com/view/XdfGDH example, which is also available as a preset in the Shadertoy node.\n" \
     "\n" \
-    "In Natron, create a new project, create a Shadertoy node, connect the input 1 of the Viewer to the output of the Shadertoy node. This should give you a blurry color image that corresponds to the default Shadertoy source code. The Shadertoy node should have four inputs, named \"iChannel0\" to \"iChannel3\".\n" \
+    "In Nucleon, create a new project, create a Shadertoy node, connect the input 1 of the Viewer to the output of the Shadertoy node. This should give you a blurry color image that corresponds to the default Shadertoy source code. The Shadertoy node should have four inputs, named \"iChannel0\" to \"iChannel3\".\n" \
     "\n" \
     "In the Shadertoy node parameters, open the \"Image Shader\" group. You should see the GLSL source code. Now in the \"Load from Preset\" choice, select \"Blur/Gaussian Blur\". The viewer should display a black image, but you should also notice that the Shadertoy node now has two visible inputs: \"Source\" and \"Modulate\" (in Nuke, these inputs are still called iChannel0 and iChannel1). Create a Read node that reads a still image or a video, and connect it to the \"Source\" input. A blurred version of the image should now appear in the viewer. You should also notice that two parameters appeared at the top of the parameters for the Shadertoy node: \"Size\" and \"Modulate\". Play with the \"Size\" parameter and see how it affects the blur size (you may have to zoom on the image to see precisely the effect).\n" \
     "\n" \
@@ -321,7 +321,7 @@ namespace Shadertoy {
     "2. Render with OpenGL\n" \
     "3. Gamma-compress the linear framebuffer for display\n" \
     "\n" \
-    "When processing floating-point buffers in OpenFX, the color representation is usually linear, which means that the OpenFX host usually performs steps 1 and 3 anyway (that includes Natron and Nuke): the images given to an OpenFX plugins are in linear color space, and their output is also supposed to be linear.\n" \
+    "When processing floating-point buffers in OpenFX, the color representation is usually linear, which means that the OpenFX host usually performs steps 1 and 3 anyway (that includes Nucleon and Nuke): the images given to an OpenFX plugins are in linear color space, and their output is also supposed to be linear.\n" \
     "\n" \
     "However, many OpenGL applications, including Shadertoy and most games, skip steps 1 and 3 (mainly for performance issue): they process gamma-compressed textures as if they were linear, and sometimes have to boost their output by gamma compression so that it looks nice on a standard display (which usually accepts a sRGB-compressed framebuffer).\n" \
     "\n" \
@@ -336,7 +336,7 @@ namespace Shadertoy {
     "\n" \
     "Most multipass shaders (those using BufA, BufB, BufC, or BufD) can be implemented using the Shadertoy plugin.\n" \
     "\n" \
-    "The shader sources for two sample multipass shadertoys are available as Natron PyPlugs (but the shader sources are also available separately next to the PyPlugs if you want to use these in another OpenFX host:\n" \
+    "The shader sources for two sample multipass shadertoys are available as Nucleon PyPlugs (but the shader sources are also available separately next to the PyPlugs if you want to use these in another OpenFX host:\n" \
     "\n" \
     "- a 3-pass circular bokeh blur https://www.shadertoy.com/view/Xd33Dl (available as https://github.com/NatronGitHub/natron-plugins/tree/master/GLSL/Blur/BokehCircular_GL)\n" \
     "- a 4-pass octagonal bokeh blur https://www.shadertoy.com/view/lst3Df (available as https://github.com/NatronGitHub/natron-plugins/tree/master/GLSL/Blur/BokehOctagon_GL)\n" \
@@ -568,7 +568,7 @@ namespace Shadertoy {
     "\n" \
     "To better understand how to modify a Shadertoy for OpenFX, let use take the simple [Gaussian blur](https://www.shadertoy.com/view/XdfGDH) example, which is also available as a preset in the Shadertoy node.\n" \
     "\n" \
-    "In Natron, create a new project, create a Shadertoy node, connect the input 1 of the Viewer to the output of the Shadertoy node. This should give you a blurry color image that corresponds to the default Shadertoy source code. The Shadertoy node should have four inputs, named \"iChannel0\" to \"iChannel3\".\n" \
+    "In Nucleon, create a new project, create a Shadertoy node, connect the input 1 of the Viewer to the output of the Shadertoy node. This should give you a blurry color image that corresponds to the default Shadertoy source code. The Shadertoy node should have four inputs, named \"iChannel0\" to \"iChannel3\".\n" \
     "\n" \
     "In the Shadertoy node parameters, open the \"Image Shader\" group. You should see the GLSL source code. Now in the \"Load from Preset\" choice, select \"Blur/Gaussian Blur\". The viewer should display a black image, but you should also notice that the Shadertoy node now has two visible inputs: \"Source\" and \"Modulate\" (in Nuke, these inputs are still called iChannel0 and iChannel1). Create a Read node that reads a still image or a video, and connect it to the \"Source\" input. A blurred version of the image should now appear in the viewer. You should also notice that two parameters appeared at the top of the parameters for the Shadertoy node: \"Size\" and \"Modulate\". Play with the \"Size\" parameter and see how it affects the blur size (you may have to zoom on the image to see precisely the effect).\n" \
     "\n" \
@@ -612,7 +612,7 @@ namespace Shadertoy {
     "2. Render with OpenGL\n" \
     "3. Gamma-compress the linear framebuffer for display\n" \
     "\n" \
-    "When processing floating-point buffers in OpenFX, the color representation is usually linear, which means that the OpenFX host usually performs steps 1 and 3 anyway (that includes Natron and Nuke): the images given to an OpenFX plugins are in linear color space, and their output is also supposed to be linear.\n" \
+    "When processing floating-point buffers in OpenFX, the color representation is usually linear, which means that the OpenFX host usually performs steps 1 and 3 anyway (that includes Nucleon and Nuke): the images given to an OpenFX plugins are in linear color space, and their output is also supposed to be linear.\n" \
     "\n" \
     "However, many OpenGL applications, including Shadertoy and most games, skip steps 1 and 3 (mainly for performance issue): they process gamma-compressed textures as if they were linear, and sometimes have to boost their output by gamma compression so that it looks nice on a standard display (which usually accepts a sRGB-compressed framebuffer).\n" \
     "\n" \
@@ -626,10 +626,10 @@ namespace Shadertoy {
     "\n" \
     "Most multipass shaders (those using BufA, BufB, BufC, or BufD) can be implemented using the Shadertoy plugin.\n" \
     "\n" \
-    "The shader sources for two sample multipass shadertoys are available as Natron PyPlugs (but the shader sources are also available separately next to the PyPlugs if you want to use these in another OpenFX host:\n" \
+    "The shader sources for two sample multipass shadertoys are available as Nucleon PyPlugs (but the shader sources are also available separately next to the PyPlugs if you want to use these in another OpenFX host:\n" \
     "\n" \
-    "- a [3-pass circular bokeh blur](https://www.shadertoy.com/view/Xd33Dl) (available as [Community/GLSL/BokehCircular_GL](https://github.com/NatronGitHub/natron-plugins/tree/master/GLSL/Blur/BokehCircular_GL) in natron-plugins)\n" \
-    "- a [4-pass octagonal bokeh blur](https://www.shadertoy.com/view/lst3Df) (available as [Community/GLSL/BokehOctagon_GL](https://github.com/NatronGitHub/natron-plugins/tree/master/GLSL/Blur/BokehOctagon_GL) in natron-plugins)\n" \
+    "- a [3-pass circular bokeh blur](https://www.shadertoy.com/view/Xd33Dl) (available as [Community/GLSL/BokehCircular_GL](https://github.com/NatronGitHub/natron-plugins/tree/master/GLSL/Blur/BokehCircular_GL) in nucleon-plugins)\n" \
+    "- a [4-pass octagonal bokeh blur](https://www.shadertoy.com/view/lst3Df) (available as [Community/GLSL/BokehOctagon_GL](https://github.com/NatronGitHub/natron-plugins/tree/master/GLSL/Blur/BokehOctagon_GL) in nucleon-plugins)\n" \
     "\n" \
     "The principle is very simple: since multipass cannot be done using a single Shadertoy, use several Shadertoy nodes, route the textures between them, and link the parameters. You can learn from these two examples. To figure out the route between textures, click on the tab for each shader in shadertoy.com, and check which shader output is connected to the input textures (iChannel0, etc.) for this shader. The connections between nodes should follow these rules.\n" \
     "\n" \
@@ -680,15 +680,15 @@ namespace Shadertoy {
 #define kParamBBoxOptionIChannelHint "Bounding box of iChannel"
 #define kParamBBoxOptionIChannelEnum "iChannel"
 
-#define kParamFormat kNatronParamFormatChoice
+#define kParamFormat kNucleonParamFormatChoice
 #define kParamFormatLabel "Format"
 #define kParamFormatHint "The output format."
 
-#define kParamFormatSize kNatronParamFormatSize
+#define kParamFormatSize kNucleonParamFormatSize
 #define kParamFormatSizeLabel "Size"
 #define kParamFormatSizeHint "The output dimensions of the image in pixels."
 
-#define kParamFormatPAR kNatronParamFormatPar
+#define kParamFormatPAR kNucleonParamFormatPar
 #define kParamFormatPARLabel "Pixel Aspect Ratio"
 #define kParamFormatPARHint "Output pixel aspect ratio."
 
@@ -1153,7 +1153,7 @@ ShadertoyPlugin::ShadertoyPlugin(OfxImageEffectHandle handle)
     if ( paramExists(kParamImageShaderPresetDir) ) {
         _imageShaderPresetDir = fetchStringParam(kParamImageShaderPresetDir);
         _imageShaderPreset = fetchChoiceParam(kParamImageShaderPreset);
-        _imageShaderPresetString = fetchStringParam(kNatronOfxParamStringSublabelName);
+        _imageShaderPresetString = fetchStringParam(kNucleonOfxParamStringSublabelName);
     }
     _imageShaderSource = fetchStringParam(kParamImageShaderSource);
     _imageShaderCompile = fetchPushButtonParam(kParamImageShaderCompile);
@@ -2284,7 +2284,7 @@ ShadertoyPluginFactory::describe(ImageEffectDescriptor &desc)
     // basic labels
     desc.setLabel(kPluginName);
     desc.setPluginGrouping(kPluginGrouping);
-    if ( desc.getPropertySet().propGetDimension(kNatronOfxPropDescriptionIsMarkdown, false) ) {
+    if ( desc.getPropertySet().propGetDimension(kNucleonOfxPropDescriptionIsMarkdown, false) ) {
         desc.setPluginDescription(kPluginDescriptionMarkdown, false);
         desc.setDescriptionIsMarkdown(true);
     } else {
@@ -2334,7 +2334,7 @@ ShadertoyPluginFactory::describe(ImageEffectDescriptor &desc)
     }
 #endif
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     desc.setChannelSelector(ePixelComponentNone);
 #endif
 
@@ -2724,7 +2724,7 @@ ShadertoyPluginFactory::describeInContext(ImageEffectDescriptor &desc,
             param->setHint(hint);
             param->setStringType(eStringTypeDirectoryPath);
             param->setDefault(resourcesPath + "/presets/default");
-            param->setEnabled(getImageEffectHostDescription()->isNatron);
+            param->setEnabled(getImageEffectHostDescription()->isNucleon);
             param->setFilePathExists(true);
             param->setEvaluateOnChange(false); // render is triggered using kParamImageShaderTriggerRender
             param->setAnimates(false);
@@ -2757,7 +2757,7 @@ ShadertoyPluginFactory::describeInContext(ImageEffectDescriptor &desc,
         }
         // imageShaderPresetString
         if ( !gPresetsDefault.empty() ) {
-            StringParamDescriptor* param = desc.defineStringParam(kNatronOfxParamStringSublabelName);
+            StringParamDescriptor* param = desc.defineStringParam(kNucleonOfxParamStringSublabelName);
             param->setIsSecretAndDisabled(true); // always secret
             param->setIsPersistent(false);
             param->setEvaluateOnChange(false);
@@ -3033,7 +3033,7 @@ ShadertoyPluginFactory::describeInContext(ImageEffectDescriptor &desc,
         }
 
         {
-            // two secret parameters for Natron's format handling
+            // two secret parameters for Nucleon's format handling
             int w = 0, h = 0;
             double par = -1.;
             getFormatResolution(eParamFormatPCVideo, &w, &h, &par);

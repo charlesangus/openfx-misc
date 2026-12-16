@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -30,8 +30,8 @@
 #include "ofxsGenerator.h"
 #include "ofxsLut.h"
 #include "ofxsCoords.h"
-#ifdef OFX_EXTENSIONS_NATRON
-#include "ofxNatron.h"
+#ifdef OFX_EXTENSIONS_NUCLEON
+#include "ofxNucleon.h"
 #endif
 #include "ofxsThreadSuite.h"
 
@@ -71,7 +71,7 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
 #define kParamOutputIRELabel "Output IRE"
 #define kParamOutputIREHint "When checked, the output is scaled so that 0 is black, the max value is white, and the superblack (under the middle of the magenta bar) has a negative value."
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
 #define OFX_COMPONENTS_OK(c) ((c)== ePixelComponentAlpha || (c) == ePixelComponentXY || (c) == ePixelComponentRGB || (c) == ePixelComponentRGBA)
 #else
 #define OFX_COMPONENTS_OK(c) ((c)== ePixelComponentAlpha || (c) == ePixelComponentRGB || (c) == ePixelComponentRGBA)
@@ -428,7 +428,7 @@ ColorBarsPluginFactory::describe(ImageEffectDescriptor &desc)
     desc.setSupportsMultipleClipDepths(kSupportsMultipleClipDepths);
     desc.setRenderTwiceAlways(false);
     desc.setRenderThreadSafety(kRenderThreadSafety);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     desc.setChannelSelector(ePixelComponentRGBA);
 #endif
 

@@ -1,7 +1,7 @@
-PluginID: fr.inria.built-in.Group
+PluginID: io.github.opennucleon.built-in.Group
 Params:
   - ScriptName: pyPlugPluginID
-    Value: fr.inria.EdgeBlur
+    Value: io.github.opennucleon.EdgeBlur
   - ScriptName: pyPlugPluginLabel
     Value: EdgeBlur
   - ScriptName: pyPlugPluginGrouping
@@ -69,13 +69,13 @@ Children:
     Version: [4, 0]
     Inputs: {Source: Shuffle1}
     Params:
-      - ScriptName: NatronOfxParamProcessR
+      - ScriptName: NucleonOfxParamProcessR
         Value: false
-      - ScriptName: NatronOfxParamProcessG
+      - ScriptName: NucleonOfxParamProcessG
         Value: false
-      - ScriptName: NatronOfxParamProcessB
+      - ScriptName: NucleonOfxParamProcessB
         Value: false
-      - ScriptName: NatronOfxParamProcessA
+      - ScriptName: NucleonOfxParamProcessA
         Value: true
       - ScriptName: filter
         Value: {N: "@thisGroup", K: filter}
@@ -92,13 +92,13 @@ Children:
     Version: [2, 0]
     Inputs: {Source: EdgeDetect1}
     Params:
-      - ScriptName: NatronOfxParamProcessR
+      - ScriptName: NucleonOfxParamProcessR
         Value: false
-      - ScriptName: NatronOfxParamProcessG
+      - ScriptName: NucleonOfxParamProcessG
         Value: false
-      - ScriptName: NatronOfxParamProcessB
+      - ScriptName: NucleonOfxParamProcessB
         Value: false
-      - ScriptName: NatronOfxParamProcessA
+      - ScriptName: NucleonOfxParamProcessA
         Value: true
       - ScriptName: value
         Value: [{Expr: thisGroup.edgeMult.get()}, {Expr: thisGroup.edgeMult.get()}, {Expr: thisGroup.edgeMult.get()}, {Expr: thisGroup.edgeMult.get()}]
@@ -140,20 +140,20 @@ Children:
         Value: A.a
     PagesOrder: [Controls, nodePage, infoPage]
     Pos: [896, 104]
-  - PluginID: fr.inria.built-in.Dot
+  - PluginID: io.github.opennucleon.built-in.Dot
     ScriptName: Dot1
     Inputs: {"": Source}
     Pos: [721, 114]
-  - PluginID: fr.inria.built-in.Input
+  - PluginID: io.github.opennucleon.built-in.Input
     ScriptName: Source
     PagesOrder: [controls, nodePage, infoPage]
     Pos: [676, 50]
-  - PluginID: fr.inria.built-in.Output
+  - PluginID: io.github.opennucleon.built-in.Output
     ScriptName: Output
     Inputs: {Source: Blur1}
     PagesOrder: [nodePage, infoPage]
     Pos: [676, 430]
-  - PluginID: fr.inria.built-in.Input
+  - PluginID: io.github.opennucleon.built-in.Input
     ScriptName: Mask
     Params:
       - ScriptName: optional

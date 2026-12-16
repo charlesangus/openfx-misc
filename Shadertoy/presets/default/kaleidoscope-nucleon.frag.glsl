@@ -3,7 +3,7 @@
 // iChannel0: Source, filter=linear, wrap=clamp
 // BBox: iChannel0
 
-// Adapted to Natron by F. Devernay
+// Adapted to Nucleon by F. Devernay
 
 uniform float size = 1.; // Size, min=0.0, max=10.
 uniform bool addup = false; // Add Up

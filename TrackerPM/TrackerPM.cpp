@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -770,8 +770,8 @@ TrackerPMPlugin::setupAndProcess(TrackerPMProcessorBase &processor,
             newCenterPixelSub.y = refCenterPixelSub.y + bestMatch.y - refCenterI.y;
             Coords::toCanonicalSub(newCenterPixelSub, rsOne, par, &newCenter);
 
-            //Commented-out for Natron compat: Natron does beginEditBlock in the main-thread, hence
-            //since the instanceChanged action is executed in multiple separated thread by Natron when tracking, there's no
+            //Commented-out for Nucleon compat: Nucleon does beginEditBlock in the main-thread, hence
+            //since the instanceChanged action is executed in multiple separated thread by Nucleon when tracking, there's no
             //telling that the actual setting of the value will be done when the next frame is tracked
             //EditBlock eb(*this, "trackerUpdate");
             // create a keyframe at starting point
@@ -938,9 +938,9 @@ TrackerPMPluginFactory::describe(ImageEffectDescriptor &desc)
     desc.setRenderThreadSafety(kRenderThreadSafety);
     desc.setOverlayInteractDescriptor(new TrackerRegionOverlayDescriptor);
 
-#ifdef OFX_EXTENSIONS_NATRON
-    // This plug-in is deprecated since Natron has its new tracker implementation
-    if ( getImageEffectHostDescription()->isNatron &&
+#ifdef OFX_EXTENSIONS_NUCLEON
+    // This plug-in is deprecated since Nucleon has its new tracker implementation
+    if ( getImageEffectHostDescription()->isNucleon &&
          ( getImageEffectHostDescription()->versionMajor >= 2) &&
          ( getImageEffectHostDescription()->versionMinor >= 1) ) {
         desc.setIsDeprecated(true);

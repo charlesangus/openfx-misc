@@ -2,7 +2,7 @@
 
 // Single pass of circular blur. Can be multi-passed as described by Dmitry Andreev at GDC2013 for bokeh-like patterns.
 
-// Adapted to Natron by F. Devernay
+// Adapted to Nucleon by F. Devernay
 
 // iChannel0: Source, filter=linear, wrap=clamp
 // iChannel1: Modulate (Image containing a factor to be applied to the Blur size in the first channel), filter=linear, wrap=clamp

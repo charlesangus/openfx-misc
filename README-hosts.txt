@@ -31,7 +31,7 @@ canTransform=0
 maxParameters=-1
 pageRowCount=0
 pageColumnCount=0
-isNatron=0
+isNucleon=0
 supportsDynamicChoices=0
 supportsCascadingChoices=0
 supportsChannelSelector=0
@@ -65,7 +65,7 @@ canTransform=0
 maxParameters=-1
 pageRowCount=0
 pageColumnCount=0
-isNatron=0
+isNucleon=0
 supportsDynamicChoices=0
 supportsCascadingChoices=0
 supportsChannelSelector=0
@@ -137,7 +137,7 @@ canTransform=1
 maxParameters=-1
 pageRowCount=0
 pageColumnCount=0
-isNatron=0
+isNucleon=0
 supportsDynamicChoices=0
 supportsCascadingChoices=0
 supportsChannelSelector=0
@@ -156,11 +156,11 @@ suites=OfxImageEffectSuite,OfxPropertySuite,OfxParameterSuite,OfxMemorySuite,Ofx
 
 
 
-* Natron
+* Nucleon
 
 OFX API version 1.4
-hostName=fr.inria.Natron
-hostLabel=Natron
+hostName=io.github.opennucleon.Nucleon
+hostLabel=Nucleon
 hostVersion=2.1.0 (2.1.0)
 hostIsBackground=0
 supportsOverlays=1
@@ -184,15 +184,15 @@ canTransform=1
 maxParameters=-1
 pageRowCount=0
 pageColumnCount=0
-isNatron=1
+isNucleon=1
 supportsDynamicChoices=1
 supportsCascadingChoices=1
 supportsChannelSelector=1
 suites=OfxImageEffectSuite,OfxPropertySuite,OfxParameterSuite,OfxMemorySuite,OfxMultiThreadSuite,OfxMessageSuite,OfxMessageSuiteV2,OfxProgressSuite,OfxTimeLineSuite,OfxParametricParameterSuite,OfxImageEffectOpenGLRenderSuite,uk.co.thefoundry.FnOfxImageEffectPlaneSuiteV1,uk.co.thefoundry.FnOfxImageEffectPlaneSuiteV2,OfxVegasProgressSuite,OfxVegasStereoscopicImageEffectSuite
 
-- may give a fake hostName for plugins that don't officially support Natron, but sets an extra host property kNatronOfxHostIsNatron
+- may give a fake hostName for plugins that don't officially support Nucleon, but sets an extra host property kNucleonOfxHostIsNucleon
 - the isidentity action may point to a frame on the output clip, which is useful for generators and readers
-- the OFX plugin cache is in  ~/Library/Caches/INRIA/Natron/OFXLoadCache/OFXCache_*.xml
+- the OFX plugin cache is in  ~/Library/Caches/OpenNucleon/Nucleon/OFXLoadCache/OFXCache_*.xml
 
 * Sony Catalyst Edit
 
@@ -270,7 +270,7 @@ canTransform=0
 maxParameters=1000
 pageRowCount=0
 pageColumnCount=0
-isNatron=0
+isNucleon=0
 supportsDynamicChoices=0
 supportsCascadingChoices=0
 supportsChannelSelector=0
@@ -305,7 +305,7 @@ canTransform=0
 maxParameters=-1
 pageRowCount=-1
 pageColumnCount=1
-isNatron=0
+isNucleon=0
 supportsDynamicChoices=0
 supportsCascadingChoices=0
 supportsChannelSelector=0

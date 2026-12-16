@@ -3,7 +3,7 @@
 // original fast version by David Hoskins.
 // License Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License.
 
-// Fixed and adapted to Natron by F. Devernay:
+// Fixed and adapted to Nucleon by F. Devernay:
 // - avoid numerical divergence (length of vangle growing)
 // - use mipmaps to limit noise when the spacing between samples is too large.
 

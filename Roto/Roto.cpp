@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -19,7 +19,7 @@
 
 /*
  * OFX Roto plugin.
- * This plugin was used internally by Natron until Natron 2.0, and is now deprecated.
+ * This plugin was used internally by Nucleon until Nucleon 2.0, and is now deprecated.
  */
 
 #include <cmath>
@@ -49,19 +49,19 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
 #define kSupportsMultipleClipDepths false
 #define kRenderThreadSafety eRenderFullySafe
 
-#ifdef OFX_EXTENSIONS_NATRON
-#define kParamProcessR kNatronOfxParamProcessR
-#define kParamProcessRLabel kNatronOfxParamProcessRLabel
-#define kParamProcessRHint kNatronOfxParamProcessRHint
-#define kParamProcessG kNatronOfxParamProcessG
-#define kParamProcessGLabel kNatronOfxParamProcessGLabel
-#define kParamProcessGHint kNatronOfxParamProcessGHint
-#define kParamProcessB kNatronOfxParamProcessB
-#define kParamProcessBLabel kNatronOfxParamProcessBLabel
-#define kParamProcessBHint kNatronOfxParamProcessBHint
-#define kParamProcessA kNatronOfxParamProcessA
-#define kParamProcessALabel kNatronOfxParamProcessALabel
-#define kParamProcessAHint kNatronOfxParamProcessAHint
+#ifdef OFX_EXTENSIONS_NUCLEON
+#define kParamProcessR kNucleonOfxParamProcessR
+#define kParamProcessRLabel kNucleonOfxParamProcessRLabel
+#define kParamProcessRHint kNucleonOfxParamProcessRHint
+#define kParamProcessG kNucleonOfxParamProcessG
+#define kParamProcessGLabel kNucleonOfxParamProcessGLabel
+#define kParamProcessGHint kNucleonOfxParamProcessGHint
+#define kParamProcessB kNucleonOfxParamProcessB
+#define kParamProcessBLabel kNucleonOfxParamProcessBLabel
+#define kParamProcessBHint kNucleonOfxParamProcessBHint
+#define kParamProcessA kNucleonOfxParamProcessA
+#define kParamProcessALabel kNucleonOfxParamProcessALabel
+#define kParamProcessAHint kNucleonOfxParamProcessAHint
 #else
 #define kParamProcessR      "processR"
 #define kParamProcessRLabel "R"
@@ -81,7 +81,7 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
 #define kParamPremultLabel "Premultiply"
 #define kParamPremultHint "Premultiply the red, green and blue channels with the alpha channel produced by the mask."
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
 #define OFX_COMPONENTS_OK(c) ((c)== ePixelComponentAlpha || (c) == ePixelComponentXY || (c) == ePixelComponentRGB || (c) == ePixelComponentRGBA)
 #else
 #define OFX_COMPONENTS_OK(c) ((c)== ePixelComponentAlpha || (c) == ePixelComponentRGB || (c) == ePixelComponentRGBA)
@@ -222,7 +222,7 @@ private:
     {
         unused(rs);
         // roto and dst should have the same number of components
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         assert( !_roto ||
                 (_roto->getPixelComponents() == ePixelComponentAlpha && nComponents == 1) ||
                 (_roto->getPixelComponents() == ePixelComponentXY && nComponents == 2) ||
@@ -439,15 +439,15 @@ RotoPlugin::setupAndProcess(RotoProcessorBase &processor,
     processor.process();
 } // RotoPlugin::setupAndProcess
 
-// (see comments in Natron code about this feature being buggy)
+// (see comments in Nucleon code about this feature being buggy)
 bool
 RotoPlugin::getRegionOfDefinition(const RegionOfDefinitionArguments &args,
                                   OfxRectD &rod)
 {
-#ifdef NATRON_ROTO_INVERTIBLE
-    // if NATRON_ROTO_INVERTIBLE is defined (but this is buggy anyway),
+#ifdef NUCLEON_ROTO_INVERTIBLE
+    // if NUCLEON_ROTO_INVERTIBLE is defined (but this is buggy anyway),
     // RoD should be union(defaultRoD,inputsRoD)
-    // Natron does this if the RoD is infinite
+    // Nucleon does this if the RoD is infinite
     rod.x1 = rod.y1 = kOfxFlagInfiniteMin;
     rod.x2 = rod.y2 = kOfxFlagInfiniteMax;
 
@@ -523,7 +523,7 @@ RotoPlugin::render(const RenderArguments &args)
         renderInternal<4>(args, dstBitDepth);
     } else if (dstComponents == ePixelComponentRGB) {
         renderInternal<3>(args, dstBitDepth);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     } else if (dstComponents == ePixelComponentXY) {
         renderInternal<2>(args, dstBitDepth);
 #endif
@@ -626,10 +626,10 @@ RotoPluginFactory::describe(ImageEffectDescriptor &desc)
     // and scale the transform appropriately.
     // All other functions are usually in canonical coordinates.
     desc.setSupportsMultiResolution(kSupportsMultiResolution);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     desc.setChannelSelector(ePixelComponentNone);
-    if (getImageEffectHostDescription()->isNatron) {
-        desc.setIsDeprecated(true); // prefer Natron's internal Roto
+    if (getImageEffectHostDescription()->isNucleon) {
+        desc.setIsDeprecated(true); // prefer Nucleon's internal Roto
     }
 #endif
 }
@@ -653,7 +653,7 @@ RotoPluginFactory::describeInContext(ImageEffectDescriptor &desc,
 
     srcClip->addSupportedComponent(ePixelComponentRGBA);
     //srcClip->addSupportedComponent(ePixelComponentRGB);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     srcClip->addSupportedComponent(ePixelComponentXY);
 #endif
     srcClip->addSupportedComponent(ePixelComponentAlpha);
@@ -671,7 +671,7 @@ RotoPluginFactory::describeInContext(ImageEffectDescriptor &desc,
         if (context != eContextPaint) {
             maskClip->addSupportedComponent(ePixelComponentRGBA);
             //maskClip->addSupportedComponent(ePixelComponentRGB);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
             maskClip->addSupportedComponent(ePixelComponentXY);
 #endif
             maskClip->setOptional(false);
@@ -684,7 +684,7 @@ RotoPluginFactory::describeInContext(ImageEffectDescriptor &desc,
     ClipDescriptor *dstClip = desc.defineClip(kOfxImageEffectOutputClipName);
     dstClip->addSupportedComponent(ePixelComponentRGBA);
     //dstClip->addSupportedComponent(ePixelComponentRGB);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     dstClip->addSupportedComponent(ePixelComponentXY);
 #endif
     dstClip->addSupportedComponent(ePixelComponentAlpha);

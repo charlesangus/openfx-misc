@@ -1,6 +1,6 @@
 // Very simple blur using mipmapping
 
-// Adapted to Natron by F. Devernay
+// Adapted to Nucleon by F. Devernay
 
 // iChannel0: Source, filter=mipmap, wrap=clamp
 // iChannel1: Modulate (Image containing a factor to be applied to the Blur size in the first channel), filter=linear, wrap=clamp

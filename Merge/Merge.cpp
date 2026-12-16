@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -29,8 +29,8 @@
 #include <iostream>
 #endif
 
-#ifdef OFX_EXTENSIONS_NATRON
-#include "ofxNatron.h"
+#ifdef OFX_EXTENSIONS_NUCLEON
+#include "ofxNucleon.h"
 #endif
 #include "ofxsProcessing.H"
 #include "ofxsMerging.h"
@@ -240,7 +240,7 @@ enum BBoxEnum
 
 #define kMaximumAInputs 64
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
 #define OFX_COMPONENTS_OK(c) ((c)== ePixelComponentAlpha || (c) == ePixelComponentXY || (c) == ePixelComponentRGB || (c) == ePixelComponentRGBA)
 #else
 #define OFX_COMPONENTS_OK(c) ((c)== ePixelComponentAlpha || (c) == ePixelComponentRGB || (c) == ePixelComponentRGBA)
@@ -655,7 +655,7 @@ public:
 
 
         _operation = fetchChoiceParam(kParamOperation);
-        _operationString = fetchStringParam(kNatronOfxParamStringSublabelName);
+        _operationString = fetchStringParam(kNucleonOfxParamStringSublabelName);
 
         _bbox = fetchChoiceParam(kParamBBox);
         _alphaMasking = fetchBooleanParam(kParamAlphaMasking);
@@ -1250,7 +1250,7 @@ MergePlugin::render(const RenderArguments &args)
         renderForComponents<4>(args, renderRotoMask);
     } else if (dstComponents == ePixelComponentRGB) {
         renderForComponents<3>(args, renderRotoMask);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     } else if (dstComponents == ePixelComponentXY) {
         renderForComponents<2>(args, renderRotoMask);
 #endif
@@ -1475,9 +1475,9 @@ MergePluginFactory<majorVersion,plugin>::describe(ImageEffectDescriptor &desc)
         // Merge has a special way of handling RGB inputs, which are transparent by default
         help += kPluginDescriptionMidRGB;
     }
-    // only Natron benefits from the long description, because '<' characters may break the OFX
+    // only Nucleon benefits from the long description, because '<' characters may break the OFX
     // plugins cache in hosts using the older HostSupport library.
-    if (getImageEffectHostDescription()->isNatron) {
+    if (getImageEffectHostDescription()->isNucleon) {
         help += "### Operators\n";
         help += "The following operators are available.\n";
         help += "\n#### Porter-Duff compositing operators\n";
@@ -1536,7 +1536,7 @@ MergePluginFactory<majorVersion,plugin>::describe(ImageEffectDescriptor &desc)
         help += '\n';
     }
     help += kPluginDescriptionEnd;
-    if (getImageEffectHostDescription()->isNatron) {
+    if (getImageEffectHostDescription()->isNucleon) {
         desc.setDescriptionIsMarkdown(true);
         desc.setPluginDescription(help, /*validate=*/ false);
     } else {
@@ -1584,10 +1584,10 @@ void
 MergePluginFactory<majorVersion,plugin>::describeInContext(ImageEffectDescriptor &desc,
                                                            ContextEnum context)
 {
-    //Natron >= 2.0 allows multiple inputs to be folded like the viewer node, so use this to merge
+    //Nucleon >= 2.0 allows multiple inputs to be folded like the viewer node, so use this to merge
     //more than 2 images
     bool numerousInputs =  (/*plugin != eMergePluginRoto &&*/
-                            getImageEffectHostDescription()->isNatron &&
+                            getImageEffectHostDescription()->isNucleon &&
                             getImageEffectHostDescription()->versionMajor >= 2);
     ClipDescriptor* srcClipB = desc.defineClip(kClipB);
 
@@ -1646,7 +1646,7 @@ MergePluginFactory<majorVersion,plugin>::describeInContext(ImageEffectDescriptor
     ClipDescriptor *dstClip = desc.defineClip(kOfxImageEffectOutputClipName);
     dstClip->addSupportedComponent(ePixelComponentRGBA);
     dstClip->addSupportedComponent(ePixelComponentRGB);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     dstClip->addSupportedComponent(ePixelComponentXY);
 #endif
     dstClip->addSupportedComponent(ePixelComponentAlpha);
@@ -1658,7 +1658,7 @@ MergePluginFactory<majorVersion,plugin>::describeInContext(ImageEffectDescriptor
 
     // operationString
     {
-        StringParamDescriptor* param = desc.defineStringParam(kNatronOfxParamStringSublabelName);
+        StringParamDescriptor* param = desc.defineStringParam(kNucleonOfxParamStringSublabelName);
         param->setIsSecretAndDisabled(true); // always secret
         param->setIsPersistent(false);
         param->setEvaluateOnChange(false);
@@ -1757,7 +1757,7 @@ MergePluginFactory<majorVersion,plugin>::describeInContext(ImageEffectDescriptor
         }
     }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     desc.setChannelSelector(ePixelComponentNone); // we have our own channel selector
     desc.setIsMultiPlanar(plugin == eMergePluginRoto);
 #endif
@@ -1949,10 +1949,10 @@ MergePluginFactory<majorVersion,plugin>::createInstance(OfxImageEffectHandle han
                                                         ContextEnum /*context*/)
 {
     assert(unsignedToString(12345) == "12345");
-    //Natron >= 2.0 allows multiple inputs to be folded like the viewer node, so use this to merge
+    //Nucleon >= 2.0 allows multiple inputs to be folded like the viewer node, so use this to merge
     //more than 2 images
     bool numerousInputs =  (/*plugin != eMergePluginRoto &&*/
-                            getImageEffectHostDescription()->isNatron &&
+                            getImageEffectHostDescription()->isNucleon &&
                             getImageEffectHostDescription()->versionMajor >= 2);
 
     return new MergePlugin(handle, this->getMajorVersion(), this->getMinorVersion(), plugin, numerousInputs);

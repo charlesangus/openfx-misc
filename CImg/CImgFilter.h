@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -37,8 +37,8 @@
 #include "ofxsPixelProcessor.h"
 #include "ofxsCopier.h"
 #include "ofxsCoords.h"
-#ifdef OFX_EXTENSIONS_NATRON
-#include "ofxNatron.h"
+#ifdef OFX_EXTENSIONS_NUCLEON
+#include "ofxNucleon.h"
 #endif
 #include "ofxsThreadSuite.h"
 
@@ -562,12 +562,12 @@ CImgFilterPluginHelper<Params, sourceIsOptional>::render(const OFX::RenderArgume
             assert(srcRoD.x1 == srcBounds.x1);
             assert(srcRoD.x2 == srcBounds.x2);
             assert(srcRoD.y1 == srcBounds.y1);
-            assert(srcRoD.y2 == srcBounds.y2); // crashes on Natron if kSupportsTiles=0 & kSupportsMultiResolution=1
+            assert(srcRoD.y2 == srcBounds.y2); // crashes on Nucleon if kSupportsTiles=0 & kSupportsMultiResolution=1
         }
         assert(dstRoD.x1 == dstBounds.x1);
         assert(dstRoD.x2 == dstBounds.x2);
         assert(dstRoD.y1 == dstBounds.y1);
-        assert(dstRoD.y2 == dstBounds.y2); // crashes on Natron if kSupportsTiles=0 & kSupportsMultiResolution=1
+        assert(dstRoD.y2 == dstBounds.y2); // crashes on Nucleon if kSupportsTiles=0 & kSupportsMultiResolution=1
     }
     if (!_supportsMultiResolution) {
         // http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPropSupportsMultiResolution
@@ -580,7 +580,7 @@ CImgFilterPluginHelper<Params, sourceIsOptional>::render(const OFX::RenderArgume
             assert(srcRoD.x1 == dstRoD.x1);
             assert(srcRoD.x2 == dstRoD.x2);
             assert(srcRoD.y1 == dstRoD.y1);
-            assert(srcRoD.y2 == dstRoD.y2); // crashes on Natron if kSupportsMultiResolution=0
+            assert(srcRoD.y2 == dstRoD.y2); // crashes on Nucleon if kSupportsMultiResolution=0
         }
     }
 

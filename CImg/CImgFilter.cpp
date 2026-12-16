@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -31,19 +31,19 @@ pthread_once_t tls::gImageEffect_once = PTHREAD_ONCE_INIT;
 #endif
 
 
-#ifdef OFX_EXTENSIONS_NATRON
-#define kParamProcessR kNatronOfxParamProcessR
-#define kParamProcessRLabel kNatronOfxParamProcessRLabel
-#define kParamProcessRHint kNatronOfxParamProcessRHint
-#define kParamProcessG kNatronOfxParamProcessG
-#define kParamProcessGLabel kNatronOfxParamProcessGLabel
-#define kParamProcessGHint kNatronOfxParamProcessGHint
-#define kParamProcessB kNatronOfxParamProcessB
-#define kParamProcessBLabel kNatronOfxParamProcessBLabel
-#define kParamProcessBHint kNatronOfxParamProcessBHint
-#define kParamProcessA kNatronOfxParamProcessA
-#define kParamProcessALabel kNatronOfxParamProcessALabel
-#define kParamProcessAHint kNatronOfxParamProcessAHint
+#ifdef OFX_EXTENSIONS_NUCLEON
+#define kParamProcessR kNucleonOfxParamProcessR
+#define kParamProcessRLabel kNucleonOfxParamProcessRLabel
+#define kParamProcessRHint kNucleonOfxParamProcessRHint
+#define kParamProcessG kNucleonOfxParamProcessG
+#define kParamProcessGLabel kNucleonOfxParamProcessGLabel
+#define kParamProcessGHint kNucleonOfxParamProcessGHint
+#define kParamProcessB kNucleonOfxParamProcessB
+#define kParamProcessBLabel kNucleonOfxParamProcessBLabel
+#define kParamProcessBHint kNucleonOfxParamProcessBHint
+#define kParamProcessA kNucleonOfxParamProcessA
+#define kParamProcessALabel kNucleonOfxParamProcessALabel
+#define kParamProcessAHint kNucleonOfxParamProcessAHint
 #else
 #define kParamProcessR      "processR"
 #define kParamProcessRLabel "R"
@@ -130,7 +130,7 @@ CImgFilterPluginHelperBase::describeInContextBegin(bool sourceIsOptional,
                                                    bool processAlpha,
                                                    bool processIsSecret)
 {
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     desc.setChannelSelector(ePixelComponentNone); // we have our own channel selector
 #endif
 
@@ -141,7 +141,7 @@ CImgFilterPluginHelperBase::describeInContextBegin(bool sourceIsOptional,
     if (supportsRGB) {
         srcClip->addSupportedComponent(ePixelComponentRGB);
     }
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     if (supportsXY) {
         srcClip->addSupportedComponent(ePixelComponentXY);
     }
@@ -163,7 +163,7 @@ CImgFilterPluginHelperBase::describeInContextBegin(bool sourceIsOptional,
     if (supportsRGB) {
         dstClip->addSupportedComponent(ePixelComponentRGB);
     }
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     if (supportsXY) {
         dstClip->addSupportedComponent(ePixelComponentXY);
     }

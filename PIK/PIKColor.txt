@@ -1,4 +1,4 @@
-fr.inria.PIKColor
+io.github.opennucleon.PIKColor
 
 PIKColor
 

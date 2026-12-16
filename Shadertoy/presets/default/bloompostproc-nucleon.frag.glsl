@@ -3,7 +3,7 @@
 // bloom effect, using a simple box blur and mipmaps for efficient blurring.
 // Dragging the mouse along the x-axis changes bloom intensity, dragging along the y-axis changes bloom threshold.
 
-// Adapted to Natron by F. Devernay
+// Adapted to Nucleon by F. Devernay
 
 // iChannel0: Source, filter=mipmap, wrap=clamp
 // BBox: iChannel0

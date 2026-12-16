@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -225,9 +225,9 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
 // History:
 // version 1.0: initial version
 // version 2.0: size now has two dimensions
-// version 3.0: use kNatronOfxParamProcess* parameters
+// version 3.0: use kNucleonOfxParamProcess* parameters
 // version 4.0: the default is to blur all channels including alpha (see processAlpha in describeInContext)
-// version 4.1: added cropToFormat parameter on Natron
+// version 4.1: added cropToFormat parameter on Nucleon
 #define kPluginVersionMajor 4 // Incrementing this number means that you have broken backwards compatibility of the plug-in.
 #define kPluginVersionMinor 0 // Increment this when you have fixed a bug or made it faster.
 
@@ -1284,11 +1284,11 @@ public:
         } else {
             assert( !paramExists(kParamAlphaThreshold) );
         }
-        // On Natron, hide the uniform parameter if it is false and not animated,
-        // since uniform scaling is easy through Natron's GUI.
+        // On Nucleon, hide the uniform parameter if it is false and not animated,
+        // since uniform scaling is easy through Nucleon's GUI.
         // The parameter is kept for backward compatibility.
         // Fixes https://github.com/MrKepzie/Natron/issues/1204
-        if ( getImageEffectHostDescription()->isNatron &&
+        if ( getImageEffectHostDescription()->isNucleon &&
              _uniform &&
              !_uniform->getValue() &&
              ( _uniform->getNumKeys() == 0) ) {
@@ -1593,7 +1593,7 @@ public:
 
             retval = true;
         }
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         if ( params.cropToFormat ) {
             // crop to format works by clamping the output rod to the format wherever the input rod was inside the format
             // this avoids unwanted crops (cropToFormat is checked by default)
@@ -2727,9 +2727,9 @@ CImgBlurPlugin::describeInContext(ImageEffectDescriptor& desc,
             BooleanParamDescriptor *param = desc.defineBooleanParam(kParamUniform);
             param->setLabel(kParamUniformLabel);
             param->setHint(kParamUniformHint);
-            // uniform parameter is false by default on Natron
+            // uniform parameter is false by default on Nucleon
             // https://github.com/MrKepzie/Natron/issues/1204
-            param->setDefault(!getImageEffectHostDescription()->isNatron);
+            param->setDefault(!getImageEffectHostDescription()->isNucleon);
             if (page) {
                 page->addChild(*param);
             }
@@ -2945,8 +2945,8 @@ CImgBlurPlugin::describeInContext(ImageEffectDescriptor& desc,
         param->setLabel(kParamExpandRoDLabel);
         param->setHint(kParamExpandRoDHint);
         param->setDefault(blurPlugin != eBlurPluginBloom); // the expanded RoD of Bloom may be very large
-#ifdef OFX_EXTENSIONS_NATRON
-        if (getImageEffectHostDescription()->isNatron) {
+#ifdef OFX_EXTENSIONS_NUCLEON
+        if (getImageEffectHostDescription()->isNucleon) {
             param->setLayoutHint(eLayoutHintNoNewLine); // on the same line as crop to format
         }
 #endif
@@ -2954,8 +2954,8 @@ CImgBlurPlugin::describeInContext(ImageEffectDescriptor& desc,
             page->addChild(*param);
         }
     }
-#ifdef OFX_EXTENSIONS_NATRON
-    if (getImageEffectHostDescription()->isNatron) {
+#ifdef OFX_EXTENSIONS_NUCLEON
+    if (getImageEffectHostDescription()->isNucleon) {
         if (blurPlugin != eBlurPluginChromaBlur && blurPlugin != eBlurPluginLaplacian && blurPlugin != eBlurPluginSharpen && blurPlugin != eBlurPluginSoften) {
             BooleanParamDescriptor *param = desc.defineBooleanParam(kParamCropToFormat);
             param->setLabel(kParamCropToFormatLabel);

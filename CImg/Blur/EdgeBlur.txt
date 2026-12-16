@@ -1,4 +1,4 @@
-fr.inria.EdgeBlur
+io.github.opennucleon.EdgeBlur
 
 EdgeBlur
 

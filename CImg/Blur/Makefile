@@ -17,14 +17,14 @@ PLUGINNAME = CImgBlur
 
 # ls *png *.svg|sort |sed -e 's!$! \\!'
 RESOURCES = \
-fr.inria.EdgeBlur.png \
-fr.inria.EdgeBlur.svg \
+io.github.opennucleon.EdgeBlur.png \
+io.github.opennucleon.EdgeBlur.svg \
 net.sf.cimg.CImgBlur.png \
 net.sf.cimg.CImgBlur.svg \
 net.sf.cimg.CImgChromaBlur.png \
 net.sf.cimg.CImgChromaBlur.svg \
 EdgeBlur.py \
-EdgeBlur.nps \
+EdgeBlur.nucp \
 EdgeBlur.gizmo
 
 TOP_SRCDIR = ../..

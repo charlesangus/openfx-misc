@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -620,7 +620,7 @@ public:
         assert( _inMaskClip && (!_inMaskClip->isConnected() || _inMaskClip->getPixelComponents() == ePixelComponentAlpha) );
         _outMaskClip = fetchClip(kClipOutsidemask);;
         assert( _outMaskClip && (!_outMaskClip->isConnected() || _outMaskClip->getPixelComponents() == ePixelComponentAlpha) );
-        _sublabel = fetchStringParam(kNatronOfxParamStringSublabelName);
+        _sublabel = fetchStringParam(kNucleonOfxParamStringSublabelName);
         _keyColor = fetchRGBParam(kParamKeyColor);
         _keyerMode = fetchChoiceParam(kParamKeyerMode);
         _luminanceMath = fetchChoiceParam(kParamLuminanceMath);
@@ -992,7 +992,7 @@ KeyerPluginFactory::describeInContext(ImageEffectDescriptor &desc,
 
     // sublabel
     {
-        StringParamDescriptor* param = desc.defineStringParam(kNatronOfxParamStringSublabelName);
+        StringParamDescriptor* param = desc.defineStringParam(kNucleonOfxParamStringSublabelName);
         param->setIsSecretAndDisabled(true); // always secret
         param->setIsPersistent(false);
         param->setEvaluateOnChange(false);

@@ -2,7 +2,7 @@
 
 // Sharpen
 
-// Adapted to Natron by F. Devernay
+// Adapted to Nucleon by F. Devernay
 
 // iChannel0: Source, filter=linear, wrap=clamp
 // BBox: iChannel0

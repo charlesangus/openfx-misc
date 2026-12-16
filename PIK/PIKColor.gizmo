@@ -43,10 +43,10 @@ set N1919d910 [stack 0]
   ypos -21
  }
  OFXnet.sf.openfx.gradeplugin_v2 {
-  NatronOfxParamProcessR true
-  NatronOfxParamProcessG true
-  NatronOfxParamProcessB true
-  NatronOfxParamProcessA false
+  NucleonOfxParamProcessR true
+  NucleonOfxParamProcessG true
+  NucleonOfxParamProcessB true
+  NucleonOfxParamProcessA false
   blackPoint 0
   whitePoint 1
   black 0
@@ -67,10 +67,10 @@ set N1919d910 [stack 0]
   ypos 34
  }
  OFXnet.sf.openfx.clamp_v2 {
-  NatronOfxParamProcessR true
-  NatronOfxParamProcessG true
-  NatronOfxParamProcessB true
-  NatronOfxParamProcessA true
+  NucleonOfxParamProcessR true
+  NucleonOfxParamProcessG true
+  NucleonOfxParamProcessB true
+  NucleonOfxParamProcessA true
   minimum 0
   minimumEnable true
   maximum 1
@@ -131,10 +131,10 @@ push $N191a4330
   ypos 190
  }
  OFXnet.sf.openfx.invert_v2 {
-  NatronOfxParamProcessR false
-  NatronOfxParamProcessG false
-  NatronOfxParamProcessB false
-  NatronOfxParamProcessA true
+  NucleonOfxParamProcessR false
+  NucleonOfxParamProcessG false
+  NucleonOfxParamProcessB false
+  NucleonOfxParamProcessA true
   premult false
   premultChannel A
   maskInvert false
@@ -146,10 +146,10 @@ push $N191a4330
   ypos 190
  }
  OFXeu.cimg.erodeblur_v4 {
-  NatronOfxParamProcessR false
-  NatronOfxParamProcessG false
-  NatronOfxParamProcessB false
-  NatronOfxParamProcessA true
+  NucleonOfxParamProcessR false
+  NucleonOfxParamProcessG false
+  NucleonOfxParamProcessB false
+  NucleonOfxParamProcessA true
   size {{erode}}
   blur 0
   expandRoD true
@@ -188,10 +188,10 @@ push $N1919d910
   ypos 179
  }
  OFXnet.sf.openfx.premult_v2 {
-  NatronOfxParamProcessR true
-  NatronOfxParamProcessG true
-  NatronOfxParamProcessB true
-  NatronOfxParamProcessA false
+  NucleonOfxParamProcessR true
+  NucleonOfxParamProcessG true
+  NucleonOfxParamProcessB true
+  NucleonOfxParamProcessA false
   premultChannel A
   premultChanged false
   name Premult3
@@ -200,10 +200,10 @@ push $N1919d910
  }
 set N191ba840 [stack 0]
  OFXnet.sf.cimg.cimgblur_v4 {
-  NatronOfxParamProcessR true
-  NatronOfxParamProcessG true
-  NatronOfxParamProcessB true
-  NatronOfxParamProcessA true
+  NucleonOfxParamProcessR true
+  NucleonOfxParamProcessG true
+  NucleonOfxParamProcessB true
+  NucleonOfxParamProcessA true
   size {{Size}}
   uniform true
   orderX 0
@@ -223,10 +223,10 @@ set N191ba840 [stack 0]
   ypos 267
  }
  OFXnet.sf.openfx.unpremult_v2 {
-  NatronOfxParamProcessR true
-  NatronOfxParamProcessG true
-  NatronOfxParamProcessB true
-  NatronOfxParamProcessA false
+  NucleonOfxParamProcessR true
+  NucleonOfxParamProcessG true
+  NucleonOfxParamProcessB true
+  NucleonOfxParamProcessA false
   premultChannel A
   premultChanged false
   name Unpremult4
@@ -235,10 +235,10 @@ set N191ba840 [stack 0]
  }
 set N191c1b60 [stack 0]
  OFXnet.sf.openfx.clamp_v2 {
-  NatronOfxParamProcessR true
-  NatronOfxParamProcessG true
-  NatronOfxParamProcessB true
-  NatronOfxParamProcessA true
+  NucleonOfxParamProcessR true
+  NucleonOfxParamProcessG true
+  NucleonOfxParamProcessB true
+  NucleonOfxParamProcessA true
   minimum 0
   minimumEnable true
   maximum 0
@@ -288,10 +288,10 @@ set N191caea0 [stack 0]
   ypos 390
  }
  OFXnet.sf.openfx.unpremult_v2 {
-  NatronOfxParamProcessR true
-  NatronOfxParamProcessG true
-  NatronOfxParamProcessB true
-  NatronOfxParamProcessA false
+  NucleonOfxParamProcessR true
+  NucleonOfxParamProcessG true
+  NucleonOfxParamProcessB true
+  NucleonOfxParamProcessA false
   premultChannel A
   premultChanged false
   name Unpremult1
@@ -307,10 +307,10 @@ set N191caea0 [stack 0]
   ypos 421
  }
  OFXnet.sf.openfx.invert_v2 {
-  NatronOfxParamProcessR false
-  NatronOfxParamProcessG false
-  NatronOfxParamProcessB false
-  NatronOfxParamProcessA true
+  NucleonOfxParamProcessR false
+  NucleonOfxParamProcessG false
+  NucleonOfxParamProcessB false
+  NucleonOfxParamProcessA true
   premult false
   premultChannel A
   maskInvert false
@@ -323,10 +323,10 @@ set N191caea0 [stack 0]
  }
 set N1ba5ba00 [stack 0]
  OFXnet.sf.cimg.cimgerode_v2 {
-  NatronOfxParamProcessR false
-  NatronOfxParamProcessG false
-  NatronOfxParamProcessB false
-  NatronOfxParamProcessA true
+  NucleonOfxParamProcessR false
+  NucleonOfxParamProcessG false
+  NucleonOfxParamProcessB false
+  NucleonOfxParamProcessA true
   size {{(-Size/5)} {(-Size/5)}}
   expandRoD false
   premult false
@@ -339,10 +339,10 @@ set N1ba5ba00 [stack 0]
   ypos 535
  }
  OFXnet.sf.cimg.cimgblur_v4 {
-  NatronOfxParamProcessR false
-  NatronOfxParamProcessG false
-  NatronOfxParamProcessB false
-  NatronOfxParamProcessA true
+  NucleonOfxParamProcessR false
+  NucleonOfxParamProcessG false
+  NucleonOfxParamProcessB false
+  NucleonOfxParamProcessA true
   size {{(Size/5)*2} {(Size/5)*2}}
   uniform true
   orderX 0
@@ -363,10 +363,10 @@ set N1ba5ba00 [stack 0]
  }
 push $N1ba5ba00
  OFXnet.sf.cimg.cimgerode_v2 {
-  NatronOfxParamProcessR false
-  NatronOfxParamProcessG false
-  NatronOfxParamProcessB false
-  NatronOfxParamProcessA true
+  NucleonOfxParamProcessR false
+  NucleonOfxParamProcessG false
+  NucleonOfxParamProcessB false
+  NucleonOfxParamProcessA true
   size {{(-Size/5)*multi*2} {(-Size/5)*multi*2}}
   expandRoD false
   premult false
@@ -379,10 +379,10 @@ push $N1ba5ba00
   ypos 477
  }
  OFXnet.sf.cimg.cimgblur_v4 {
-  NatronOfxParamProcessR false
-  NatronOfxParamProcessG false
-  NatronOfxParamProcessB false
-  NatronOfxParamProcessA true
+  NucleonOfxParamProcessR false
+  NucleonOfxParamProcessG false
+  NucleonOfxParamProcessB false
+  NucleonOfxParamProcessA true
   size {{(Size/5)*multi*4} {(Size/5)*multi*4}}
   uniform true
   orderX 0
@@ -408,10 +408,10 @@ push $N1ba5ba00
   ypos 578
  }
  OFXnet.sf.openfx.premult_v2 {
-  NatronOfxParamProcessR true
-  NatronOfxParamProcessG true
-  NatronOfxParamProcessB true
-  NatronOfxParamProcessA false
+  NucleonOfxParamProcessR true
+  NucleonOfxParamProcessG true
+  NucleonOfxParamProcessB true
+  NucleonOfxParamProcessA false
   premultChannel A
   premultChanged false
   name Premult1
@@ -426,7 +426,7 @@ push $N191caea0
  }
  OFXnet.sf.openfx.mergeplugin_v1 {
   inputs 2
-  NatronOfxParamStringSublabelName over
+  NucleonOfxParamStringSublabelName over
   operation over
   bbox Union
   screenAlpha false
@@ -450,10 +450,10 @@ push $N191caea0
   ypos 616
  }
  OFXnet.sf.openfx.unpremult_v2 {
-  NatronOfxParamProcessR true
-  NatronOfxParamProcessG true
-  NatronOfxParamProcessB true
-  NatronOfxParamProcessA false
+  NucleonOfxParamProcessR true
+  NucleonOfxParamProcessG true
+  NucleonOfxParamProcessB true
+  NucleonOfxParamProcessA false
   premultChannel A
   premultChanged false
   name Unpremult5
@@ -470,10 +470,10 @@ push $N191caea0
   ypos 673
  }
  OFXnet.sf.openfx.gradeplugin_v2 {
-  NatronOfxParamProcessR true
-  NatronOfxParamProcessG true
-  NatronOfxParamProcessB true
-  NatronOfxParamProcessA false
+  NucleonOfxParamProcessR true
+  NucleonOfxParamProcessG true
+  NucleonOfxParamProcessB true
+  NucleonOfxParamProcessA false
   blackPoint 0
   whitePoint 1
   black 0

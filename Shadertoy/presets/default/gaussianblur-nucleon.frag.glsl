@@ -3,7 +3,7 @@
 // Gaussian blur by convolution with a square kernel.
 // Could be faster with two passes, since the Gaussian filter is separable.
 
-// Adapted to Natron by F. Devernay
+// Adapted to Nucleon by F. Devernay
 
 // iChannel0: Source, filter=linear, wrap=clamp
 // iChannel1: Modulate (Image containing a factor to be applied to the Blur size in the first channel), filter=linear, wrap=clamp

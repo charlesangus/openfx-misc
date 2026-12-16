@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -45,7 +45,7 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
 #define kPluginIdentifier "net.sf.openfx.CopyRectanglePlugin"
 // History:
 // version 1.0: initial version
-// version 2.0: use kNatronOfxParamProcess* parameters
+// version 2.0: use kNucleonOfxParamProcess* parameters
 #define kPluginVersionMajor 2 // Incrementing this number means that you have broken backwards compatibility of the plug-in.
 #define kPluginVersionMinor 0 // Increment this when you have fixed a bug or made it faster.
 
@@ -61,19 +61,19 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
 #define kClipB "B"
 #define kClipBHint "The image onto which the rectangle is copied."
 
-#ifdef OFX_EXTENSIONS_NATRON
-#define kParamProcessR kNatronOfxParamProcessR
-#define kParamProcessRLabel kNatronOfxParamProcessRLabel
-#define kParamProcessRHint kNatronOfxParamProcessRHint
-#define kParamProcessG kNatronOfxParamProcessG
-#define kParamProcessGLabel kNatronOfxParamProcessGLabel
-#define kParamProcessGHint kNatronOfxParamProcessGHint
-#define kParamProcessB kNatronOfxParamProcessB
-#define kParamProcessBLabel kNatronOfxParamProcessBLabel
-#define kParamProcessBHint kNatronOfxParamProcessBHint
-#define kParamProcessA kNatronOfxParamProcessA
-#define kParamProcessALabel kNatronOfxParamProcessALabel
-#define kParamProcessAHint kNatronOfxParamProcessAHint
+#ifdef OFX_EXTENSIONS_NUCLEON
+#define kParamProcessR kNucleonOfxParamProcessR
+#define kParamProcessRLabel kNucleonOfxParamProcessRLabel
+#define kParamProcessRHint kNucleonOfxParamProcessRHint
+#define kParamProcessG kNucleonOfxParamProcessG
+#define kParamProcessGLabel kNucleonOfxParamProcessGLabel
+#define kParamProcessGHint kNucleonOfxParamProcessGHint
+#define kParamProcessB kNucleonOfxParamProcessB
+#define kParamProcessBLabel kNucleonOfxParamProcessBLabel
+#define kParamProcessBHint kNucleonOfxParamProcessBHint
+#define kParamProcessA kNucleonOfxParamProcessA
+#define kParamProcessALabel kNucleonOfxParamProcessALabel
+#define kParamProcessAHint kNucleonOfxParamProcessAHint
 #else
 #define kParamProcessR      "processR"
 #define kParamProcessRLabel "R"
@@ -576,7 +576,7 @@ CopyRectanglePlugin::render(const RenderArguments &args)
     assert( kSupportsMultipleClipDepths || _srcClipA->getPixelDepth()       == _dstClip->getPixelDepth() );
     assert( kSupportsMultipleClipPARs   || _srcClipB->getPixelAspectRatio() == _dstClip->getPixelAspectRatio() );
     assert( kSupportsMultipleClipDepths || _srcClipB->getPixelDepth()       == _dstClip->getPixelDepth() );
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     assert(dstComponents == ePixelComponentRGBA || dstComponents == ePixelComponentRGB || dstComponents == ePixelComponentXY || dstComponents == ePixelComponentAlpha);
 #else
     assert(dstComponents == ePixelComponentRGBA || dstComponents == ePixelComponentRGB || dstComponents == ePixelComponentAlpha);
@@ -585,7 +585,7 @@ CopyRectanglePlugin::render(const RenderArguments &args)
         renderInternal<4>(args, dstBitDepth);
     } else if (dstComponents == ePixelComponentRGB) {
         renderInternal<3>(args, dstBitDepth);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     } else if (dstComponents == ePixelComponentXY) {
         renderInternal<2>(args, dstBitDepth);
 #endif
@@ -627,7 +627,7 @@ CopyRectanglePluginFactory::describe(ImageEffectDescriptor &desc)
     desc.setSupportsMultiResolution(kSupportsMultiResolution);
     desc.setOverlayInteractDescriptor(new RectangleOverlayDescriptor);
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     desc.setChannelSelector(ePixelComponentNone); // we have our own channel selector
 #endif
 }
@@ -668,7 +668,7 @@ CopyRectanglePluginFactory::describeInContext(ImageEffectDescriptor &desc,
     srcClipB->setHint(kClipAHint);
     srcClipB->addSupportedComponent(ePixelComponentRGBA);
     srcClipB->addSupportedComponent(ePixelComponentRGB);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     srcClipB->addSupportedComponent(ePixelComponentXY);
 #endif
     srcClipB->addSupportedComponent(ePixelComponentAlpha);
@@ -680,7 +680,7 @@ CopyRectanglePluginFactory::describeInContext(ImageEffectDescriptor &desc,
     srcClipA->setHint(kClipAHint);
     srcClipA->addSupportedComponent(ePixelComponentRGBA);
     srcClipA->addSupportedComponent(ePixelComponentRGB);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     srcClipA->addSupportedComponent(ePixelComponentXY);
 #endif
     srcClipA->addSupportedComponent(ePixelComponentAlpha);
@@ -693,7 +693,7 @@ CopyRectanglePluginFactory::describeInContext(ImageEffectDescriptor &desc,
     ClipDescriptor *dstClip = desc.defineClip(kOfxImageEffectOutputClipName);
     dstClip->addSupportedComponent(ePixelComponentRGBA);
     dstClip->addSupportedComponent(ePixelComponentRGB);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     dstClip->addSupportedComponent(ePixelComponentXY);
 #endif
     dstClip->addSupportedComponent(ePixelComponentAlpha);

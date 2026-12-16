@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -502,7 +502,7 @@ private:
         unsigned int imageShaderUniformsID; // the ID for custom uniform locations
     };
 
-    OpenGLContextData _openGLContextData; // (OpenGL-only) - the single openGL context, in case the host does not support kNatronOfxImageEffectPropOpenGLContextData
+    OpenGLContextData _openGLContextData; // (OpenGL-only) - the single openGL context, in case the host does not support kNucleonOfxImageEffectPropOpenGLContextData
     bool _openGLContextAttached; // (OpenGL-only) - set to true when the contextAttached function is executed - used for checking non-conformant hosts such as Sony Catalyst
     OFX::auto_ptr<Mutex> _rendererInfoMutex;
     std::string _rendererInfo;

@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -34,8 +34,8 @@
 #include "ofxsMacros.h"
 #include "ofxsThreadSuite.h"
 #include "ofxsMultiThread.h"
-#ifdef OFX_EXTENSIONS_NATRON
-#include "ofxNatron.h"
+#ifdef OFX_EXTENSIONS_NUCLEON
+#include "ofxNucleon.h"
 #endif
 
 #ifdef OFX_USE_MULTITHREAD_MUTEX
@@ -54,7 +54,7 @@ typedef OFX::MultiThread::AutoMutexT<tthread::fast_mutex> AutoMutex;
 #endif
 
 #ifdef DEBUG
-#pragma message WARN("TimeBuffer not yet supported by Natron, check again when Natron supports kOfxImageEffectInstancePropSequentialRender")
+#pragma message WARN("TimeBuffer not yet supported by Nucleon, check again when Nucleon supports kOfxImageEffectInstancePropSequentialRender")
 
 using namespace OFX;
 
@@ -94,8 +94,8 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
     "Name of the buffer.\n" \
     "There must be exactly one TimeBufferRead and one TimeBufferWrite instance using this name, and the output of TimeBufferRead must be connected to the \"Sync\" input of TimeBufferWrite.\n" \
     "This implies that a TimeBufferRead or TimeBufferWrite cannot be duplicated without changing the buffer name, and a unique buffer name must be re-generated when instantiating a PyPlug/Gizmo, or when creating this effect from a script."
-#define kParamBufferNameHintNatron \
-    "\nNote: In Natron, because OpenFX effects do not know wether they lie in the same project or not, two TimeBufferRead or TimeBufferWrite with the same name can not exist in two projects loaded simultaneously."
+#define kParamBufferNameHintNucleon \
+    "\nNote: In Nucleon, because OpenFX effects do not know wether they lie in the same project or not, two TimeBufferRead or TimeBufferWrite with the same name can not exist in two projects loaded simultaneously."
 
 
 #define kParamStartFrame "startFrame"
@@ -275,14 +275,14 @@ public:
         _unorderedRender = fetchChoiceParam(kParamUnorderedRender);
         _timeOut = fetchDoubleParam(kParamTimeOut);
         _resetTrigger = fetchBooleanParam(kParamResetTrigger);
-        _sublabel = fetchStringParam(kNatronOfxParamStringSublabelName);
+        _sublabel = fetchStringParam(kNucleonOfxParamStringSublabelName);
         assert(_bufferName && _startFrame && _unorderedRender && _sublabel);
 
         std::string name;
         _bufferName->getValue(name);
         setName(name);
-        _projectId = getPropertySet().propGetString(kNatronOfxImageEffectPropProjectId, false);
-        _groupId = getPropertySet().propGetString(kNatronOfxImageEffectPropGroupId, false);
+        _projectId = getPropertySet().propGetString(kNucleonOfxImageEffectPropProjectId, false);
+        _groupId = getPropertySet().propGetString(kNucleonOfxImageEffectPropGroupId, false);
     }
 
     virtual ~TimeBufferReadPlugin()
@@ -777,7 +777,7 @@ TimeBufferReadPluginFactory::describe(ImageEffectDescriptor &desc)
     desc.setSupportsMultipleClipDepths(kSupportsMultipleClipDepths);
     desc.setRenderThreadSafety(kRenderThreadSafety);
     desc.setSequentialRender(true);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     desc.setChannelSelector(ePixelComponentNone);
 #endif
     //std::cout << "describe! OK\n";
@@ -813,8 +813,8 @@ TimeBufferReadPluginFactory::describeInContext(ImageEffectDescriptor &desc,
     {
         StringParamDescriptor* param = desc.defineStringParam(kParamBufferName);
         param->setLabel(kParamBufferNameLabel);
-        if (getImageEffectHostDescription()->isNatron) {
-            param->setHint(kParamBufferNameHint kParamBufferNameHintNatron);
+        if (getImageEffectHostDescription()->isNucleon) {
+            param->setHint(kParamBufferNameHint kParamBufferNameHintNucleon);
         } else {
             param->setHint(kParamBufferNameHint);
         }
@@ -897,7 +897,7 @@ TimeBufferReadPluginFactory::describeInContext(ImageEffectDescriptor &desc,
      */
     // sublabel
     {
-        StringParamDescriptor* param = desc.defineStringParam(kNatronOfxParamStringSublabelName);
+        StringParamDescriptor* param = desc.defineStringParam(kNucleonOfxParamStringSublabelName);
         param->setIsSecretAndDisabled(true); // always secret
         param->setIsPersistent(false);
         param->setEvaluateOnChange(false);
@@ -955,14 +955,14 @@ public:
 
         _bufferName = fetchStringParam(kParamBufferName);
         _resetTrigger = fetchBooleanParam(kParamResetTrigger);
-        _sublabel = fetchStringParam(kNatronOfxParamStringSublabelName);
+        _sublabel = fetchStringParam(kNucleonOfxParamStringSublabelName);
         assert(_bufferName && _sublabel);
         std::string name;
         _bufferName->getValue(name);
         setName(name);
         _sublabel->setValue(name);
-        _projectId = getPropertySet().propGetString(kNatronOfxImageEffectPropProjectId, false);
-        _groupId = getPropertySet().propGetString(kNatronOfxImageEffectPropGroupId, false);
+        _projectId = getPropertySet().propGetString(kNucleonOfxImageEffectPropProjectId, false);
+        _groupId = getPropertySet().propGetString(kNucleonOfxImageEffectPropGroupId, false);
     }
 
     virtual ~TimeBufferWritePlugin()
@@ -1302,7 +1302,7 @@ TimeBufferWritePluginFactory::describe(ImageEffectDescriptor &desc)
     desc.setSupportsMultipleClipDepths(kSupportsMultipleClipDepths);
     desc.setRenderThreadSafety(kRenderThreadSafety);
     desc.setSequentialRender(true);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     desc.setChannelSelector(ePixelComponentNone);
 #endif
 
@@ -1345,8 +1345,8 @@ TimeBufferWritePluginFactory::describeInContext(ImageEffectDescriptor &desc,
     {
         StringParamDescriptor* param = desc.defineStringParam(kParamBufferName);
         param->setLabel(kParamBufferNameLabel);
-        if (getImageEffectHostDescription()->isNatron) {
-            param->setHint(kParamBufferNameHint kParamBufferNameHintNatron);
+        if (getImageEffectHostDescription()->isNucleon) {
+            param->setHint(kParamBufferNameHint kParamBufferNameHintNucleon);
         } else {
             param->setHint(kParamBufferNameHint);
         }
@@ -1386,7 +1386,7 @@ TimeBufferWritePluginFactory::describeInContext(ImageEffectDescriptor &desc,
      */
     // sublabel
     {
-        StringParamDescriptor* param = desc.defineStringParam(kNatronOfxParamStringSublabelName);
+        StringParamDescriptor* param = desc.defineStringParam(kNucleonOfxParamStringSublabelName);
         param->setIsSecretAndDisabled(true); // always secret
         param->setIsPersistent(true);
         param->setEvaluateOnChange(false);

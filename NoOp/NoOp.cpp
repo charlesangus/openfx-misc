@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -47,7 +47,7 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
 #define kPluginIdentifier "net.sf.openfx.NoOpPlugin"
 
 // History:
-// Version 2.0: introduce setFormat, deprecate setPixelAspectRatio on Natron
+// Version 2.0: introduce setFormat, deprecate setPixelAspectRatio on Nucleon
 #define kPluginVersionMajor 2 // Incrementing this number means that you have broken backwards compatibility of the plug-in.
 #define kPluginVersionMinor 0 // Increment this when you have fixed a bug or made it faster.
 
@@ -78,7 +78,7 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
 #define kParamOutputFieldOrderLabel "Output Field Order"
 #define kParamOutputFieldOrderHint "Field order state of the output clip."
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
 #define kParamSetFormat "setFormat"
 #define kParamSetFormatLabel "Set Format"
 #define kParamSetFormatHint "Set the format of the output clip, without modifying the raw content."
@@ -120,7 +120,7 @@ public:
         , _supportsTiles(NULL)
         , _setFieldOrder(NULL)
         , _fieldOrder(NULL)
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         , _setFormat(NULL)
         , _extent(NULL)
         , _format(NULL)
@@ -150,8 +150,8 @@ public:
             _fieldOrder = fetchChoiceParam(kParamOutputFieldOrder);
             assert(_setFieldOrder && _fieldOrder);
         }
-#ifdef OFX_EXTENSIONS_NATRON
-        if (hostDescription.isNatron) {
+#ifdef OFX_EXTENSIONS_NUCLEON
+        if (hostDescription.isNucleon) {
             _setFormat = fetchBooleanParam(kParamSetFormat);
             _extent = fetchChoiceParam(kParamGeneratorExtent);
             _format = fetchChoiceParam(kParamGeneratorFormat);
@@ -173,7 +173,7 @@ public:
             assert(_setFrameRate && _frameRate);
         }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         // honor kParamDefaultsNormalised
         if ( paramExists(kParamDefaultsNormalised) ) {
             // Some hosts (e.g. Resolve) may not support normalized defaults (setDefaultCoordinateSystem(eCoordinatesNormalised))
@@ -232,8 +232,8 @@ private:
         if (hostDescription.supportsSetableFielding) {
             _fieldOrder->setEnabled( _setFieldOrder->getValue() );
         }
-#ifdef OFX_EXTENSIONS_NATRON
-        if (hostDescription.isNatron) {
+#ifdef OFX_EXTENSIONS_NUCLEON
+        if (hostDescription.isNucleon) {
             GeneratorExtentEnum extent = (GeneratorExtentEnum)_extent->getValue();
             bool hasFormat = (extent == eGeneratorExtentFormat);
             bool hasSize = (extent == eGeneratorExtentSize);
@@ -267,7 +267,7 @@ private:
     BooleanParam *_supportsTiles;
     BooleanParam *_setFieldOrder;
     ChoiceParam *_fieldOrder;
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     BooleanParam *_setFormat;
     ChoiceParam* _extent;
     ChoiceParam* _format;
@@ -342,7 +342,7 @@ NoOpPlugin::getRegionOfDefinition(const RegionOfDefinitionArguments &args,
     if (_pixelAspectRatio) {
         _pixelAspectRatio->getValueAtTime(args.time, pixelAspectRatio);
     }
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     if (_formatPar) {
         _formatPar->getValueAtTime(args.time, pixelAspectRatio);
     }
@@ -580,7 +580,7 @@ NoOpPlugin::changedParam(const InstanceChangedArgs &args,
         updateVisibility();
     } else if (paramName == kParamSetFieldOrder) {
         updateVisibility();
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     } else if (paramName == kParamSetFormat) {
         updateVisibility();
     } else if (paramName == kParamGeneratorExtent) {
@@ -655,7 +655,7 @@ NoOpPlugin::changedParam(const InstanceChangedArgs &args,
             oss << (c.isConnected() ? "connected" : "not connected");
             oss << "\n";
             oss << (c.hasContinuousSamples() ? "continuous samples" : "discontinuous samples");
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
             oss << "\nformat: ";
             OfxRectI format;
             c.getFormat(format);
@@ -714,7 +714,7 @@ NoOpPlugin::changedParam(const InstanceChangedArgs &args,
             oss << (c.isConnected() ? "connected" : "not connected");
             oss << "\n";
             oss << (c.hasContinuousSamples() ? "continuous samples" : "discontinuous samples");
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
             oss << "\nformat: ";
             OfxRectI format;
             c.getFormat(format);
@@ -770,7 +770,7 @@ NoOpPlugin::getClipPreferences(ClipPreferencesSetter &clipPreferences)
             clipPreferences.setOutputFielding(fieldOrder);
         }
     }
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     if (_setFormat) {
         bool setFormat = _setFormat->getValue();
         if (setFormat) {
@@ -824,7 +824,7 @@ NoOpPlugin::getClipPreferences(ClipPreferencesSetter &clipPreferences)
             }
         }
     }
-#endif // ifdef OFX_EXTENSIONS_NATRON
+#endif // ifdef OFX_EXTENSIONS_NUCLEON
     if (_setPixelAspectRatio) {
         bool setPixelAspectRatio = _setPixelAspectRatio->getValue();
         if (setPixelAspectRatio) {
@@ -883,7 +883,7 @@ NoOpPluginFactory::describe(ImageEffectDescriptor &desc)
     // ask the host to render all planes
     desc.setPassThroughForNotProcessedPlanes(ePassThroughLevelRenderAllRequestedPlanes);
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     desc.setChannelSelector(ePixelComponentNone);
 #endif
     desc.setOverlayInteractDescriptor(new GeneratorOverlayDescriptor);
@@ -903,7 +903,7 @@ NoOpPluginFactory::describeInContext(ImageEffectDescriptor &desc,
     srcClip->addSupportedComponent(ePixelComponentRGBA);
     srcClip->addSupportedComponent(ePixelComponentRGB);
     srcClip->addSupportedComponent(ePixelComponentAlpha);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     srcClip->addSupportedComponent(ePixelComponentXY);
 #endif
 #ifdef OFX_EXTENSIONS_NUKE
@@ -919,7 +919,7 @@ NoOpPluginFactory::describeInContext(ImageEffectDescriptor &desc,
     dstClip->addSupportedComponent(ePixelComponentRGBA);
     dstClip->addSupportedComponent(ePixelComponentRGB);
     dstClip->addSupportedComponent(ePixelComponentAlpha);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     dstClip->addSupportedComponent(ePixelComponentXY);
 #endif
     dstClip->setSupportsTiles(kSupportsTiles);
@@ -991,8 +991,8 @@ NoOpPluginFactory::describeInContext(ImageEffectDescriptor &desc,
         }
     }
 
-#ifdef OFX_EXTENSIONS_NATRON
-    if (hostDescription.isNatron) {
+#ifdef OFX_EXTENSIONS_NUCLEON
+    if (hostDescription.isNucleon) {
         //// setFormat
         {
             BooleanParamDescriptor* param = desc.defineBooleanParam(kParamSetFormat);
@@ -1166,7 +1166,7 @@ NoOpPluginFactory::describeInContext(ImageEffectDescriptor &desc,
             }
         }
     }
-#endif // OFX_EXTENSIONS_NATRON
+#endif // OFX_EXTENSIONS_NUCLEON
 
     if (hostDescription.supportsMultipleClipPARs) {
         //// setPixelAspectRatio

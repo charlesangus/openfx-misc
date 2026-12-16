@@ -2,7 +2,7 @@
 
 // And another filter!
 
-// Adapted for Natron by F. Devernay
+// Adapted for Nucleon by F. Devernay
 
 // iChannel0: Source, filter=nearest, wrap=clamp
 // BBox: iChannel0

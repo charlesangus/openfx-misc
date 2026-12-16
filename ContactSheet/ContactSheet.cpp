@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -45,7 +45,7 @@
 
 
 #include "ofxsMacros.h"
-#include "ofxNatron.h"
+#include "ofxNucleon.h"
 #include "ofxsCopier.h"
 #include "ofxsCoords.h"
 #include "ofxsFilter.h"
@@ -761,7 +761,7 @@ ContactSheetInteract::draw(const OFX::DrawArgs &args)
 
     bool hiDPI = _hiDPI ? _hiDPI->getValue() : false;
     double screenPixelRatio = hiDPI ? 2 : 1;
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     screenPixelRatio *= args.screenPixelRatio;
     //hiDPI |= args.screenPixelRatio > 1;
 #endif
@@ -926,7 +926,7 @@ ContactSheetPluginFactory::describe(OFX::ImageEffectDescriptor &desc)
     desc.setCanTransform(false);
 #endif
     desc.setRenderThreadSafety(kRenderThreadSafety);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     desc.setChannelSelector(ePixelComponentNone);
 #endif
 
@@ -939,9 +939,9 @@ void
 ContactSheetPluginFactory::describeInContext(OFX::ImageEffectDescriptor &desc,
                                              OFX::ContextEnum context)
 {
-    //Natron >= 2.0 allows multiple inputs to be folded like the viewer node, so use this to merge
+    //Nucleon >= 2.0 allows multiple inputs to be folded like the viewer node, so use this to merge
     //more than 2 images
-    bool numerousInputs =  (OFX::getImageEffectHostDescription()->isNatron &&
+    bool numerousInputs =  (OFX::getImageEffectHostDescription()->isNucleon &&
                             OFX::getImageEffectHostDescription()->versionMajor >= 2);
     unsigned clipSourceCount = numerousInputs ? kClipSourceCountNumerous : kClipSourceCount;
 
@@ -955,7 +955,7 @@ ContactSheetPluginFactory::describeInContext(OFX::ImageEffectDescriptor &desc,
             srcClip = desc.defineClip("0");
             srcClip->setOptional(true);
         }
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         srcClip->addSupportedComponent(ePixelComponentXY);
 #endif
         srcClip->addSupportedComponent(ePixelComponentRGB);
@@ -969,7 +969,7 @@ ContactSheetPluginFactory::describeInContext(OFX::ImageEffectDescriptor &desc,
         ClipDescriptor *srcClip;
         srcClip = desc.defineClip("1");
         srcClip->setOptional(true);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         srcClip->addSupportedComponent(ePixelComponentXY);
 #endif
         srcClip->addSupportedComponent(ePixelComponentRGB);
@@ -984,7 +984,7 @@ ContactSheetPluginFactory::describeInContext(OFX::ImageEffectDescriptor &desc,
         for (unsigned i = 2; i < clipSourceCount; ++i) {
             ClipDescriptor *srcClip = desc.defineClip( unsignedToString(i) );
             srcClip->setOptional(true);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
             srcClip->addSupportedComponent(ePixelComponentXY);
 #endif
             srcClip->addSupportedComponent(ePixelComponentRGB);
@@ -1167,9 +1167,9 @@ OFX::ImageEffect*
 ContactSheetPluginFactory::createInstance(OfxImageEffectHandle handle,
                                     OFX::ContextEnum /*context*/)
 {
-    //Natron >= 2.0 allows multiple inputs to be folded like the viewer node, so use this to merge
+    //Nucleon >= 2.0 allows multiple inputs to be folded like the viewer node, so use this to merge
     //more than 2 images
-    bool numerousInputs =  (OFX::getImageEffectHostDescription()->isNatron &&
+    bool numerousInputs =  (OFX::getImageEffectHostDescription()->isNucleon &&
                             OFX::getImageEffectHostDescription()->versionMajor >= 2);
 
     return new ContactSheetPlugin(handle, numerousInputs);

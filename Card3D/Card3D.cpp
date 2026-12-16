@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -552,7 +552,7 @@ enum PosMatTypeEnum {
 
 #define kParamPosMatImportFormat "ImportFormat"
 #define kParamPosMatImportFormatLabel "Import Format", "The format of the file to import."
-#define kParamPosMatImportFormatOptionChan "chan", "Chan format, each line is FRAME TX TY TZ RX RY RZ VFOV. Can be created using Natron, Nuke, 3D-Equalizer, Maya and other 3D tracking software. Be careful that the rotation order must be exactly the same when exporting and importing the chan file.", "chan"
+#define kParamPosMatImportFormatOptionChan "chan", "Chan format, each line is FRAME TX TY TZ RX RY RZ VFOV. Can be created using Nucleon, Nuke, 3D-Equalizer, Maya and other 3D tracking software. Be careful that the rotation order must be exactly the same when exporting and importing the chan file.", "chan"
 #define kParamPosMatImportFormatOptionBoujou "Boujou", "Boujou text export. In Boujou, after finishing the track and solving, go to Export > Export Camera Solve (Or press F12) > choose where to save the data and give it a name, click he drop down Export Type and make sure it will save as a .txt, then click Save. Each camera line is R(0,0) R(0,1) R(0,2) R(1,0) R(1,1) R(1,2) R(2,0) R(2,1) R(2,2) Tx Ty Tz F(mm).", "boujou"
 enum ImportFormatEnum {
     eImportFormatChan = 0,
@@ -560,7 +560,7 @@ enum ImportFormatEnum {
 };
 
 #define kParamPosMatExportChan "ExportChan"
-#define kParamPosMatExportChanLabel "Export", "Export a .chan file which can be used in Natron, Nuke or 3D tracking software, such as 3D-Equalizer, Maya, or Boujou. Be careful that the rotation order must be exactly the same when exporting and importing the chan file."
+#define kParamPosMatExportChanLabel "Export", "Export a .chan file which can be used in Nucleon, Nuke or 3D tracking software, such as 3D-Equalizer, Maya, or Boujou. Be careful that the rotation order must be exactly the same when exporting and importing the chan file."
 
 #define kParamPosMatExportChanRewrite "ExportChanRewrite"
 #define kParamPosMatExportChanRewriteLabel "Rewrite", "Rewrite the .chan file."
@@ -1155,7 +1155,7 @@ PosMatParam::define(ImageEffectDescriptor &desc,
             param->setFilePathExists(true);
             param->setAnimates(false);
             param->setEvaluateOnChange(false);
-            if (!OFX::getImageEffectHostDescription()->isNatron) { // Natron already has a reload button
+            if (!OFX::getImageEffectHostDescription()->isNucleon) { // Nucleon already has a reload button
                 param->setLayoutHint(eLayoutHintNoNewLine, 1);
             }
             if (subgroup) {
@@ -1166,7 +1166,7 @@ PosMatParam::define(ImageEffectDescriptor &desc,
             }
 
         }
-        if (!OFX::getImageEffectHostDescription()->isNatron) { // Natron already has a reload button
+        if (!OFX::getImageEffectHostDescription()->isNucleon) { // Nucleon already has a reload button
             PushButtonParamDescriptor* param = desc.definePushButtonParam(prefix + kParamPosMatImportFileReload);
             param->setLabelAndHint(labelPrefix + kParamPosMatImportFileReloadLabel);
             if (subgroup) {
@@ -1184,7 +1184,7 @@ PosMatParam::define(ImageEffectDescriptor &desc,
             param->setFilePathExists(false);
             param->setAnimates(false);
             param->setEvaluateOnChange(false);
-            if (!OFX::getImageEffectHostDescription()->isNatron) { // Natron already has a rewrite button
+            if (!OFX::getImageEffectHostDescription()->isNucleon) { // Nucleon already has a rewrite button
                 param->setLayoutHint(eLayoutHintNoNewLine, 1);
             }
             if (subgroup) {
@@ -1195,7 +1195,7 @@ PosMatParam::define(ImageEffectDescriptor &desc,
             }
 
         }
-        if (!OFX::getImageEffectHostDescription()->isNatron) { // Natron already has a rewrite button
+        if (!OFX::getImageEffectHostDescription()->isNucleon) { // Nucleon already has a rewrite button
             PushButtonParamDescriptor* param = desc.definePushButtonParam(prefix + kParamPosMatExportChanRewrite);
             param->setLabelAndHint(labelPrefix + kParamPosMatExportChanRewriteLabel);
             if (subgroup) {
@@ -1915,7 +1915,7 @@ Card3DPlugin::getInverseTransformCanonical(double time,
     // mat is the direct transform, from source coords to output coords.
     // it is normalized for coordinates in (-0.5,0.5)x(-0.5*h/w,0.5*h/w) with y from to to bottom
 
-    // get the input format (Natron only) or the input RoD (others)
+    // get the input format (Nucleon only) or the input RoD (others)
     OfxRectD srcFormatCanonical;
     {
         OfxRectI srcFormat;

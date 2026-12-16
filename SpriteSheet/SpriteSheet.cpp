@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -57,7 +57,7 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
 #define kParamFrameOffset "frameOffset"
 #define kParamFrameOffsetLabel "Frame Offset", "Output frame number for the first sprite."
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
 #define OFX_COMPONENTS_OK(c) ((c)== ePixelComponentAlpha || (c) == ePixelComponentXY || (c) == ePixelComponentRGB || (c) == ePixelComponentRGBA)
 #else
 #define OFX_COMPONENTS_OK(c) ((c)== ePixelComponentAlpha || (c) == ePixelComponentRGB || (c) == ePixelComponentRGBA)
@@ -284,7 +284,7 @@ SpriteSheetPlugin::setupAndProcess(SpriteSheetProcessorBase &processor,
     processor.setRenderWindow(args.renderWindow, args.renderScale);
 
 
-    // get the input format (Natron only) or the input RoD (others)
+    // get the input format (Nucleon only) or the input RoD (others)
     OfxRectI srcRoDPixel;
     _srcClip->getFormat(srcRoDPixel);
     if ( OFX::Coords::rectIsEmpty(srcRoDPixel) ) {
@@ -318,7 +318,7 @@ SpriteSheetPlugin::getRegionsOfInterest(const RegionsOfInterestArguments &args,
 {
     const double time = args.time;
 
-    // get the input format (Natron only) or the input RoD (others)
+    // get the input format (Nucleon only) or the input RoD (others)
     OfxRectI srcRoDPixel;
     _srcClip->getFormat(srcRoDPixel);
     double par = _srcClip->getPixelAspectRatio();
@@ -407,7 +407,7 @@ SpriteSheetPlugin::render(const RenderArguments &args)
         renderInternal<4>(args, dstBitDepth);
     } else if (dstComponents == ePixelComponentRGB) {
         renderInternal<3>(args, dstBitDepth);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     } else if (dstComponents == ePixelComponentXY) {
         renderInternal<2>(args, dstBitDepth);
 #endif
@@ -420,7 +420,7 @@ SpriteSheetPlugin::render(const RenderArguments &args)
 void
 SpriteSheetPlugin::getClipPreferences(ClipPreferencesSetter &clipPreferences)
 {
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     OfxRectI pixelFormat = {0, 0, 0, 0};
     _spriteSize->getValue(pixelFormat.x2, pixelFormat.y2);
     if ( !Coords::rectIsEmpty(pixelFormat) ) {
@@ -467,7 +467,7 @@ SpriteSheetPluginFactory::describe(ImageEffectDescriptor &desc)
     // ask the host to render all planes
     desc.setPassThroughForNotProcessedPlanes(ePassThroughLevelRenderAllRequestedPlanes);
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     desc.setChannelSelector(ePixelComponentNone);
 #endif
 }
@@ -491,7 +491,7 @@ SpriteSheetPluginFactory::describeInContext(ImageEffectDescriptor &desc,
 
     srcClip->addSupportedComponent(ePixelComponentRGBA);
     srcClip->addSupportedComponent(ePixelComponentRGB);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     srcClip->addSupportedComponent(ePixelComponentXY);
 #endif
     srcClip->addSupportedComponent(ePixelComponentAlpha);
@@ -503,7 +503,7 @@ SpriteSheetPluginFactory::describeInContext(ImageEffectDescriptor &desc,
     ClipDescriptor *dstClip = desc.defineClip(kOfxImageEffectOutputClipName);
     dstClip->addSupportedComponent(ePixelComponentRGBA);
     dstClip->addSupportedComponent(ePixelComponentRGB);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     dstClip->addSupportedComponent(ePixelComponentXY);
 #endif
     dstClip->addSupportedComponent(ePixelComponentAlpha);
@@ -519,7 +519,7 @@ SpriteSheetPluginFactory::describeInContext(ImageEffectDescriptor &desc,
         param->setDisplayRange(1, 1, 512, 512);
         param->setDefault(64, 64);
         param->setAnimates(false);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         desc.addClipPreferencesSlaveParam(*param);
 #endif
         if (page) {

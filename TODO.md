@@ -2,7 +2,7 @@
 
 #### Grade
 
-The Normalize button should only compute the white and black points from values where the mask is non-zero, see https://forum.natron.fr/t/how-to-normalize-z-pass-from-blender-3d/1885/7
+The Normalize button should only compute the white and black points from values where the mask is non-zero.
 
 #### ImageStatistics
 

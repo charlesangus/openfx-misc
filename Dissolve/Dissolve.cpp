@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -34,8 +34,8 @@
 #include "ofxsCopier.h"
 #include "ofxsMacros.h"
 #include "ofxsCoords.h"
-#ifdef OFX_EXTENSIONS_NATRON
-#include "ofxNatron.h"
+#ifdef OFX_EXTENSIONS_NUCLEON
+#include "ofxNucleon.h"
 #endif
 
 using namespace OFX;
@@ -62,7 +62,7 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
 
 #define kClipSourceCount 64
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
 #define OFX_COMPONENTS_OK(c) ((c)== ePixelComponentAlpha || (c) == ePixelComponentXY || (c) == ePixelComponentRGB || (c) == ePixelComponentRGBA)
 #else
 #define OFX_COMPONENTS_OK(c) ((c)== ePixelComponentAlpha || (c) == ePixelComponentRGB || (c) == ePixelComponentRGBA)
@@ -308,7 +308,7 @@ DissolvePlugin::render(const RenderArguments &args)
         renderForComponents<4>(args);
     } else if (dstComponents == ePixelComponentRGB) {
         renderForComponents<3>(args);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     } else if (dstComponents == ePixelComponentXY) {
         renderForComponents<2>(args);
 #endif
@@ -512,7 +512,7 @@ DissolvePluginFactory::describe(ImageEffectDescriptor &desc)
     desc.setSupportsMultipleClipPARs(kSupportsMultipleClipPARs);
     desc.setSupportsMultipleClipDepths(kSupportsMultipleClipDepths);
     desc.setRenderThreadSafety(kRenderThreadSafety);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     desc.setChannelSelector(ePixelComponentRGBA);
 #endif
 }
@@ -521,9 +521,9 @@ void
 DissolvePluginFactory::describeInContext(ImageEffectDescriptor &desc,
                                          ContextEnum context)
 {
-    //Natron >= 2.0 allows multiple inputs to be folded like the viewer node, so use this to merge
+    //Nucleon >= 2.0 allows multiple inputs to be folded like the viewer node, so use this to merge
     //more than 2 images
-    bool numerousInputs =  (getImageEffectHostDescription()->isNatron &&
+    bool numerousInputs =  (getImageEffectHostDescription()->isNucleon &&
                             getImageEffectHostDescription()->versionMajor >= 2);
     unsigned clipSourceCount = numerousInputs ? kClipSourceCount : 2;
 
@@ -539,7 +539,7 @@ DissolvePluginFactory::describeInContext(ImageEffectDescriptor &desc,
         srcClip->addSupportedComponent(ePixelComponentNone);
         srcClip->addSupportedComponent(ePixelComponentRGBA);
         srcClip->addSupportedComponent(ePixelComponentRGB);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         srcClip->addSupportedComponent(ePixelComponentXY);
 #endif
         srcClip->addSupportedComponent(ePixelComponentAlpha);
@@ -559,7 +559,7 @@ DissolvePluginFactory::describeInContext(ImageEffectDescriptor &desc,
         srcClip->addSupportedComponent(ePixelComponentNone);
         srcClip->addSupportedComponent(ePixelComponentRGBA);
         srcClip->addSupportedComponent(ePixelComponentRGB);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         srcClip->addSupportedComponent(ePixelComponentXY);
 #endif
         srcClip->addSupportedComponent(ePixelComponentAlpha);
@@ -584,7 +584,7 @@ DissolvePluginFactory::describeInContext(ImageEffectDescriptor &desc,
             srcClip->addSupportedComponent(ePixelComponentNone);
             srcClip->addSupportedComponent(ePixelComponentRGBA);
             srcClip->addSupportedComponent(ePixelComponentRGB);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
             srcClip->addSupportedComponent(ePixelComponentXY);
 #endif
             srcClip->addSupportedComponent(ePixelComponentAlpha);
@@ -598,7 +598,7 @@ DissolvePluginFactory::describeInContext(ImageEffectDescriptor &desc,
     ClipDescriptor *dstClip = desc.defineClip(kOfxImageEffectOutputClipName);
     dstClip->addSupportedComponent(ePixelComponentRGBA);
     dstClip->addSupportedComponent(ePixelComponentRGB);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     dstClip->addSupportedComponent(ePixelComponentXY);
 #endif
     dstClip->addSupportedComponent(ePixelComponentAlpha);
@@ -635,9 +635,9 @@ ImageEffect*
 DissolvePluginFactory::createInstance(OfxImageEffectHandle handle,
                                       ContextEnum /*context*/)
 {
-    //Natron >= 2.0 allows multiple inputs to be folded like the viewer node, so use this to merge
+    //Nucleon >= 2.0 allows multiple inputs to be folded like the viewer node, so use this to merge
     //more than 2 images
-    bool numerousInputs =  (getImageEffectHostDescription()->isNatron &&
+    bool numerousInputs =  (getImageEffectHostDescription()->isNucleon &&
                             getImageEffectHostDescription()->versionMajor >= 2);
 
     return new DissolvePlugin(handle, numerousInputs);

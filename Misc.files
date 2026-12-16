@@ -52,7 +52,7 @@ openfx/include/ofxKeySyms.h
 openfx/include/ofxMemory.h
 openfx/include/ofxMessage.h
 openfx/include/ofxMultiThread.h
-openfx/include/ofxNatron.h
+openfx/include/ofxNucleon.h
 openfx/include/ofxOpenGLRender.h
 openfx/include/ofxParam.h
 openfx/include/ofxParametricParam.h

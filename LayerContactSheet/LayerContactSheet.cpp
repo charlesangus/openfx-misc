@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -45,7 +45,7 @@
 
 
 #include "ofxsMacros.h"
-#include "ofxNatron.h"
+#include "ofxNucleon.h"
 #include "ofxsCopier.h"
 #include "ofxsCoords.h"
 #include "ofxsFilter.h"
@@ -604,7 +604,7 @@ LayerContactSheetInteract::draw(const OFX::DrawArgs &args)
 
     bool hiDPI = _hiDPI ? _hiDPI->getValue() : false;
     //double screenPixelRatio = hiDPI ? 2 : 1;
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     //screenPixelRatio *= args.screenPixelRatio;
     hiDPI |= args.screenPixelRatio > 1;
 #endif
@@ -740,7 +740,7 @@ LayerContactSheetPluginFactory::describe(OFX::ImageEffectDescriptor &desc)
     desc.setPassThroughForNotProcessedPlanes(ePassThroughLevelBlockAllNonRenderedPlanes);
 #endif
     desc.setRenderThreadSafety(kRenderThreadSafety);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     desc.setChannelSelector(ePixelComponentNone);
 #endif
 
@@ -757,7 +757,7 @@ LayerContactSheetPluginFactory::describeInContext(OFX::ImageEffectDescriptor &de
         ClipDescriptor *srcClip; 
         srcClip = desc.defineClip(kOfxImageEffectSimpleSourceClipName);
         srcClip->addSupportedComponent(ePixelComponentNone);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         srcClip->addSupportedComponent(ePixelComponentXY);
 #endif
         srcClip->addSupportedComponent(ePixelComponentRGB);

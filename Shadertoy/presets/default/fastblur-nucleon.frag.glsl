@@ -2,7 +2,7 @@
 
 // Fast circular blur using a fixed (15) number of samples.
 
-// Adapted to Natron by F. Devernay
+// Adapted to Nucleon by F. Devernay
 
 // iChannel0: Source, filter=linear, wrap=clamp
 // iChannel1: Modulate (Image containing a factor to be applied to the Blur size in the first channel), filter=linear, wrap=clamp

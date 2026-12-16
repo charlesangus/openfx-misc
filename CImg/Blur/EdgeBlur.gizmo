@@ -20,10 +20,10 @@ Gizmo {
  }
 set N1ef966a0 [stack 0]
  OFXeu.cimg.edgedetect_v4 {
-  NatronOfxParamProcessR false
-  NatronOfxParamProcessG false
-  NatronOfxParamProcessB false
-  NatronOfxParamProcessA true
+  NucleonOfxParamProcessR false
+  NucleonOfxParamProcessG false
+  NucleonOfxParamProcessB false
+  NucleonOfxParamProcessA true
   filter Gaussian
   multiChannel Tensor
   blurSize 3
@@ -41,10 +41,10 @@ set N1ef966a0 [stack 0]
   ypos -39
  }
  OFXnet.sf.openfx.gammaplugin_v2 {
-  NatronOfxParamProcessR false
-  NatronOfxParamProcessG false
-  NatronOfxParamProcessB false
-  NatronOfxParamProcessA true
+  NucleonOfxParamProcessR false
+  NucleonOfxParamProcessG false
+  NucleonOfxParamProcessB false
+  NucleonOfxParamProcessA true
   value 2
   invert false
   premult false
@@ -60,10 +60,10 @@ set N1ef966a0 [stack 0]
 push $N1ef966a0
  OFXnet.sf.cimg.cimgblur_v4 {
   inputs 2
-  NatronOfxParamProcessR true
-  NatronOfxParamProcessG true
-  NatronOfxParamProcessB true
-  NatronOfxParamProcessA true
+  NucleonOfxParamProcessR true
+  NucleonOfxParamProcessG true
+  NucleonOfxParamProcessB true
+  NucleonOfxParamProcessA true
   size {{parent.EdgeDetectCImg1.blurSize} {parent.EdgeDetectCImg1.blurSize}}
   uniform true
   orderX 0

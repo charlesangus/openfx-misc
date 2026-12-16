@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -50,7 +50,7 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
 #define kPluginIdentifier "net.sf.openfx.ColorCorrectPlugin"
 // History:
 // version 1.0: initial version
-// version 2.0: use kNatronOfxParamProcess* parameters
+// version 2.0: use kNucleonOfxParamProcess* parameters
 // version 2.1: add range params
 #define kPluginVersionMajor 2 // Incrementing this number means that you have broken backwards compatibility of the plug-in.
 #define kPluginVersionMinor 1 // Increment this when you have fixed a bug or made it faster.
@@ -74,19 +74,19 @@ static const std::string kParamGamma = std::string("Gamma");
 static const std::string kParamGain = std::string("Gain");
 static const std::string kParamOffset = std::string("Offset");
 
-#ifdef OFX_EXTENSIONS_NATRON
-#define kParamProcessR kNatronOfxParamProcessR
-#define kParamProcessRLabel kNatronOfxParamProcessRLabel
-#define kParamProcessRHint kNatronOfxParamProcessRHint
-#define kParamProcessG kNatronOfxParamProcessG
-#define kParamProcessGLabel kNatronOfxParamProcessGLabel
-#define kParamProcessGHint kNatronOfxParamProcessGHint
-#define kParamProcessB kNatronOfxParamProcessB
-#define kParamProcessBLabel kNatronOfxParamProcessBLabel
-#define kParamProcessBHint kNatronOfxParamProcessBHint
-#define kParamProcessA kNatronOfxParamProcessA
-#define kParamProcessALabel kNatronOfxParamProcessALabel
-#define kParamProcessAHint kNatronOfxParamProcessAHint
+#ifdef OFX_EXTENSIONS_NUCLEON
+#define kParamProcessR kNucleonOfxParamProcessR
+#define kParamProcessRLabel kNucleonOfxParamProcessRLabel
+#define kParamProcessRHint kNucleonOfxParamProcessRHint
+#define kParamProcessG kNucleonOfxParamProcessG
+#define kParamProcessGLabel kNucleonOfxParamProcessGLabel
+#define kParamProcessGHint kNucleonOfxParamProcessGHint
+#define kParamProcessB kNucleonOfxParamProcessB
+#define kParamProcessBLabel kNucleonOfxParamProcessBLabel
+#define kParamProcessBHint kNucleonOfxParamProcessBHint
+#define kParamProcessA kNucleonOfxParamProcessA
+#define kParamProcessALabel kNucleonOfxParamProcessALabel
+#define kParamProcessAHint kNucleonOfxParamProcessAHint
 #else
 #define kParamProcessR      "processR"
 #define kParamProcessRLabel "R"
@@ -865,10 +865,10 @@ public:
         _premultChanged = fetchBooleanParam(kParamPremultChanged);
         assert(_premultChanged);
 
-        _processR = fetchBooleanParam(kNatronOfxParamProcessR);
-        _processG = fetchBooleanParam(kNatronOfxParamProcessG);
-        _processB = fetchBooleanParam(kNatronOfxParamProcessB);
-        _processA = fetchBooleanParam(kNatronOfxParamProcessA);
+        _processR = fetchBooleanParam(kNucleonOfxParamProcessR);
+        _processG = fetchBooleanParam(kNucleonOfxParamProcessG);
+        _processB = fetchBooleanParam(kNucleonOfxParamProcessB);
+        _processA = fetchBooleanParam(kNucleonOfxParamProcessA);
         assert(_processR && _processG && _processB && _processA);
     }
 
@@ -1313,7 +1313,7 @@ ColorCorrectPluginFactory::describe(ImageEffectDescriptor &desc)
     desc.setRenderThreadSafety(kRenderThreadSafety);
     //std::cout << "describe! OK\n";
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     desc.setChannelSelector(ePixelComponentNone); // we have our own channel selector
 #endif
 }

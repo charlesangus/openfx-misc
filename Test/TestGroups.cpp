@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -424,7 +424,7 @@ TestGroupsPlugin::changedParam(const InstanceChangedArgs &args,
             oss << (c.isConnected() ? "connected" : "not connected");
             oss << "\n";
             oss << (c.hasContinuousSamples() ? "continuous samples" : "discontinuous samples");
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
             oss << "\nformat: ";
             OfxRectI format;
             c.getFormat(format);
@@ -483,7 +483,7 @@ TestGroupsPlugin::changedParam(const InstanceChangedArgs &args,
             oss << (c.isConnected() ? "connected" : "not connected");
             oss << "\n";
             oss << (c.hasContinuousSamples() ? "continuous samples" : "discontinuous samples");
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
             oss << "\nformat: ";
             OfxRectI format;
             c.getFormat(format);
@@ -540,13 +540,13 @@ TestGroupsPlugin::changedParam(const InstanceChangedArgs &args,
     } else if (paramName == kParamOptionalClipLabel) {
         std::string s;
         _optionalClipLabel->getValueAtTime(time, s);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         _optionalClip->setLabel(s);
 #endif
     } else if (paramName == kParamOptionalClipHint) {
         std::string s;
         _optionalClipHint->getValueAtTime(time, s);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         _optionalClip->setHint(s);
 #endif
     }

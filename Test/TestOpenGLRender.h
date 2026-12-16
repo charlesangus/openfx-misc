@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-misc <https://github.com/NatronGitHub/openfx-misc>,
+ * This file is part of openfx-misc <https://github.com/opennucleon/openfx-misc>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -1381,13 +1381,13 @@ TestOpenGLPlugin::RENDERFUNC(const OFX::RenderArguments &args)
 
 #ifdef USE_OPENGL
     OpenGLContextData* contextData = &_openGLContextData;
-#ifdef OFX_EXTENSIONS_NATRON
-    if (OFX::getImageEffectHostDescription()->isNatron && !args.openGLContextData) {
-        DPRINT( ("ERROR: Natron did not provide the contextData pointer to the OpenGL render func.\n") );
+#ifdef OFX_EXTENSIONS_NUCLEON
+    if (OFX::getImageEffectHostDescription()->isNucleon && !args.openGLContextData) {
+        DPRINT( ("ERROR: Nucleon did not provide the contextData pointer to the OpenGL render func.\n") );
     }
 
     if (args.openGLContextData) {
-        // host provided kNatronOfxImageEffectPropOpenGLContextData,
+        // host provided kNucleonOfxImageEffectPropOpenGLContextData,
         // which was returned by kOfxActionOpenGLContextAttached
         contextData = (OpenGLContextData*)args.openGLContextData;
     } else
@@ -2093,8 +2093,8 @@ TestOpenGLPlugin::contextAttached(bool createContextData)
 
 #ifdef USE_OPENGL
 #ifdef DEBUG
-    if (OFX::getImageEffectHostDescription()->isNatron && !createContextData) {
-        DPRINT( ("Error: Natron did not ask to create context data\n") );
+    if (OFX::getImageEffectHostDescription()->isNucleon && !createContextData) {
+        DPRINT( ("Error: Nucleon did not ask to create context data\n") );
     }
 #endif
     OpenGLContextData* contextData = &_openGLContextData;

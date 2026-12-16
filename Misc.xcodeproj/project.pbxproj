@@ -357,12 +357,12 @@
 		1E40E4DF1D114A33008DAE8C /* ShadertoyParse.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1E40E4DE1D114A33008DAE8C /* ShadertoyParse.cpp */; };
 		1E44B0351DEDD033006602AD /* net.sf.openfx.PIK.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E44B0331DEDD019006602AD /* net.sf.openfx.PIK.png */; };
 		1E44B0361DEDD036006602AD /* net.sf.openfx.PIK.svg in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E44B0341DEDD019006602AD /* net.sf.openfx.PIK.svg */; };
-		1E44B0371DEDD038006602AD /* fr.inria.PIKColor.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E44B0311DEDD019006602AD /* fr.inria.PIKColor.png */; };
-		1E44B0391DEDD04B006602AD /* fr.inria.PIKColor.svg in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E44B0321DEDD019006602AD /* fr.inria.PIKColor.svg */; };
+		1E44B0371DEDD038006602AD /* io.github.opennucleon.PIKColor.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E44B0311DEDD019006602AD /* io.github.opennucleon.PIKColor.png */; };
+		1E44B0391DEDD04B006602AD /* io.github.opennucleon.PIKColor.svg in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E44B0321DEDD019006602AD /* io.github.opennucleon.PIKColor.svg */; };
 		1E44B03A1DEDD04F006602AD /* PIKColor.gizmo in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E2E986D1D9674CE000D1E98 /* PIKColor.gizmo */; };
 		1E44B03B1DEDD051006602AD /* PIKColor.py in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E2E986E1D9674CE000D1E98 /* PIKColor.py */; };
-		1E44B03C1DEDD09A006602AD /* fr.inria.PIKColor.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E44B0311DEDD019006602AD /* fr.inria.PIKColor.png */; };
-		1E44B03D1DEDD09A006602AD /* fr.inria.PIKColor.svg in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E44B0321DEDD019006602AD /* fr.inria.PIKColor.svg */; };
+		1E44B03C1DEDD09A006602AD /* io.github.opennucleon.PIKColor.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E44B0311DEDD019006602AD /* io.github.opennucleon.PIKColor.png */; };
+		1E44B03D1DEDD09A006602AD /* io.github.opennucleon.PIKColor.svg in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E44B0321DEDD019006602AD /* io.github.opennucleon.PIKColor.svg */; };
 		1E44B03E1DEDD09A006602AD /* net.sf.openfx.PIK.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E44B0331DEDD019006602AD /* net.sf.openfx.PIK.png */; };
 		1E44B03F1DEDD09A006602AD /* net.sf.openfx.PIK.svg in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E44B0341DEDD019006602AD /* net.sf.openfx.PIK.svg */; };
 		1E44B0401DEDD0A1006602AD /* PIKColor.gizmo in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E2E986D1D9674CE000D1E98 /* PIKColor.gizmo */; };
@@ -406,18 +406,18 @@
 		1E53BFA41C75D20300623EE0 /* ColorBars.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1E53BF891C75CD8100623EE0 /* ColorBars.cpp */; };
 		1E53E2F21B359A010082B2AB /* ofxsGenerator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1E75A0311A87BA37005BAA36 /* ofxsGenerator.cpp */; };
 		1E53E2F31B359A020082B2AB /* ofxsGenerator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1E75A0311A87BA37005BAA36 /* ofxsGenerator.cpp */; };
-		1E5460391F41E060008D6932 /* bilateralfilter-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E54602F1F41E02A008D6932 /* bilateralfilter-natron.frag.glsl */; };
-		1E54603A1F41E060008D6932 /* bloompostproc-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E5460301F41E02A008D6932 /* bloompostproc-natron.frag.glsl */; };
-		1E54603B1F41E060008D6932 /* blurpoissondisc-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E5460311F41E02A008D6932 /* blurpoissondisc-natron.frag.glsl */; };
-		1E54603C1F41E060008D6932 /* circularblur-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E5460321F41E02A008D6932 /* circularblur-natron.frag.glsl */; };
-		1E54603D1F41E060008D6932 /* fastblur-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E5460331F41E02A008D6932 /* fastblur-natron.frag.glsl */; };
-		1E54603E1F41E060008D6932 /* gaussianblur-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E5460341F41E02A008D6932 /* gaussianblur-natron.frag.glsl */; };
-		1E54603F1F41E060008D6932 /* mipmapblur-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E5460351F41E02A008D6932 /* mipmapblur-natron.frag.glsl */; };
+		1E5460391F41E060008D6932 /* bilateralfilter-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E54602F1F41E02A008D6932 /* bilateralfilter-nucleon.frag.glsl */; };
+		1E54603A1F41E060008D6932 /* bloompostproc-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E5460301F41E02A008D6932 /* bloompostproc-nucleon.frag.glsl */; };
+		1E54603B1F41E060008D6932 /* blurpoissondisc-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E5460311F41E02A008D6932 /* blurpoissondisc-nucleon.frag.glsl */; };
+		1E54603C1F41E060008D6932 /* circularblur-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E5460321F41E02A008D6932 /* circularblur-nucleon.frag.glsl */; };
+		1E54603D1F41E060008D6932 /* fastblur-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E5460331F41E02A008D6932 /* fastblur-nucleon.frag.glsl */; };
+		1E54603E1F41E060008D6932 /* gaussianblur-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E5460341F41E02A008D6932 /* gaussianblur-nucleon.frag.glsl */; };
+		1E54603F1F41E060008D6932 /* mipmapblur-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E5460351F41E02A008D6932 /* mipmapblur-nucleon.frag.glsl */; };
 		1E5460401F41E060008D6932 /* mipmapblur.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E5460361F41E02A008D6932 /* mipmapblur.frag.glsl */; };
-		1E5460411F41E060008D6932 /* montecarloblur-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E5460371F41E02A008D6932 /* montecarloblur-natron.frag.glsl */; };
-		1E5460421F41E060008D6932 /* radialblur-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E5460381F41E02A008D6932 /* radialblur-natron.frag.glsl */; };
-		1E54606F1F41F43B008D6932 /* imagecelshade-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E54606D1F41F40B008D6932 /* imagecelshade-natron.frag.glsl */; };
-		1E5460701F41F43B008D6932 /* sharpen-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E54606E1F41F40B008D6932 /* sharpen-natron.frag.glsl */; };
+		1E5460411F41E060008D6932 /* montecarloblur-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E5460371F41E02A008D6932 /* montecarloblur-nucleon.frag.glsl */; };
+		1E5460421F41E060008D6932 /* radialblur-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E5460381F41E02A008D6932 /* radialblur-nucleon.frag.glsl */; };
+		1E54606F1F41F43B008D6932 /* imagecelshade-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E54606D1F41F40B008D6932 /* imagecelshade-nucleon.frag.glsl */; };
+		1E5460701F41F43B008D6932 /* sharpen-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E54606E1F41F40B008D6932 /* sharpen-nucleon.frag.glsl */; };
 		1E57FC8F1ABEC65200AC4EB7 /* net.sf.openfx.AdjustRoDPlugin.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = AC06266A1ABDC2D500B3D105 /* net.sf.openfx.AdjustRoDPlugin.png */; };
 		1E57FC901ABEC65200AC4EB7 /* net.sf.openfx.AdjustRoDPlugin.svg in CopyFiles */ = {isa = PBXBuildFile; fileRef = AC06266B1ABDC2D500B3D105 /* net.sf.openfx.AdjustRoDPlugin.svg */; };
 		1E57FC911ABEC71100AC4EB7 /* net.sf.openfx.IDistort.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = AC0626761ABDC65800B3D105 /* net.sf.openfx.IDistort.png */; };
@@ -480,40 +480,40 @@
 		1E5D54C31AB5EC1F00B7B1BE /* OpenGL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1E551F5A179950EC00A4135C /* OpenGL.framework */; };
 		1E5D54CA1AB5EC4700B7B1BE /* FrameRange.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1E5D54B11AB5EBC600B7B1BE /* FrameRange.cpp */; };
 		1E5D54D01AB5EDF100B7B1BE /* FrameRange.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1E5D54B11AB5EBC600B7B1BE /* FrameRange.cpp */; };
-		1E618AC91F4C6DF900DCECEE /* anaglyphic-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AA71F4C6B1B00DCECEE /* anaglyphic-natron.frag.glsl */; };
-		1E618ACA1F4C6DF900DCECEE /* barrelblurchroma-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AA81F4C6B2800DCECEE /* barrelblurchroma-natron.frag.glsl */; };
-		1E618ACB1F4C6DF900DCECEE /* bloompaint-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AA91F4C6B3500DCECEE /* bloompaint-natron.frag.glsl */; };
-		1E618ACC1F4C6DF900DCECEE /* bokehdisc-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AAA1F4C6B3C00DCECEE /* bokehdisc-natron.frag.glsl */; };
-		1E618ACD1F4C6DF900DCECEE /* cloud-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AAB1F4C6B7000DCECEE /* cloud-natron.frag.glsl */; };
-		1E618ACE1F4C6DF900DCECEE /* cloudy sky-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AAC1F4C6B7000DCECEE /* cloudy sky-natron.frag.glsl */; };
-		1E618ACF1F4C6DF900DCECEE /* cmykhalftone-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AAD1F4C6B7000DCECEE /* cmykhalftone-natron.frag.glsl */; };
-		1E618AD01F4C6DF900DCECEE /* color grid-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AAE1F4C6B7000DCECEE /* color grid-natron.frag.glsl */; };
-		1E618AD11F4C6DF900DCECEE /* CRT-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AAF1F4C6B7000DCECEE /* CRT-natron.frag.glsl */; };
-		1E618AD21F4C6DF900DCECEE /* cubify-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AB01F4C6B7000DCECEE /* cubify-natron.frag.glsl */; };
-		1E618AD31F4C6DF900DCECEE /* DawnBringer 4bit-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AB11F4C6B7000DCECEE /* DawnBringer 4bit-natron.frag.glsl */; };
-		1E618AD41F4C6DF900DCECEE /* disks-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AB21F4C6B7000DCECEE /* disks-natron.frag.glsl */; };
-		1E618AD51F4C6DF900DCECEE /* dotdotdot-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AB31F4C6B7000DCECEE /* dotdotdot-natron.frag.glsl */; };
-		1E618AD61F4C6DF900DCECEE /* filmgrain-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AB41F4C6B7000DCECEE /* filmgrain-natron.frag.glsl */; };
-		1E618AD71F4C6DF900DCECEE /* fireball-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AB51F4C6B7000DCECEE /* fireball-natron.frag.glsl */; };
-		1E618AD81F4C6DF900DCECEE /* fisheye-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AB61F4C6B7000DCECEE /* fisheye-natron.frag.glsl */; };
-		1E618AD91F4C6DF900DCECEE /* flash-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AB71F4C6B7000DCECEE /* flash-natron.frag.glsl */; };
-		1E618ADA1F4C6DF900DCECEE /* glitch01-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AB81F4C6B7000DCECEE /* glitch01-natron.frag.glsl */; };
-		1E618ADB1F4C6DF900DCECEE /* glitch02-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AB91F4C6B7000DCECEE /* glitch02-natron.frag.glsl */; };
-		1E618ADC1F4C6DF900DCECEE /* glitchA-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618ABA1F4C6B7000DCECEE /* glitchA-natron.frag.glsl */; };
-		1E618ADD1F4C6DF900DCECEE /* glitchB-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618ABB1F4C6B7000DCECEE /* glitchB-natron.frag.glsl */; };
+		1E618AC91F4C6DF900DCECEE /* anaglyphic-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AA71F4C6B1B00DCECEE /* anaglyphic-nucleon.frag.glsl */; };
+		1E618ACA1F4C6DF900DCECEE /* barrelblurchroma-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AA81F4C6B2800DCECEE /* barrelblurchroma-nucleon.frag.glsl */; };
+		1E618ACB1F4C6DF900DCECEE /* bloompaint-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AA91F4C6B3500DCECEE /* bloompaint-nucleon.frag.glsl */; };
+		1E618ACC1F4C6DF900DCECEE /* bokehdisc-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AAA1F4C6B3C00DCECEE /* bokehdisc-nucleon.frag.glsl */; };
+		1E618ACD1F4C6DF900DCECEE /* cloud-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AAB1F4C6B7000DCECEE /* cloud-nucleon.frag.glsl */; };
+		1E618ACE1F4C6DF900DCECEE /* cloudy sky-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AAC1F4C6B7000DCECEE /* cloudy sky-nucleon.frag.glsl */; };
+		1E618ACF1F4C6DF900DCECEE /* cmykhalftone-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AAD1F4C6B7000DCECEE /* cmykhalftone-nucleon.frag.glsl */; };
+		1E618AD01F4C6DF900DCECEE /* color grid-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AAE1F4C6B7000DCECEE /* color grid-nucleon.frag.glsl */; };
+		1E618AD11F4C6DF900DCECEE /* CRT-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AAF1F4C6B7000DCECEE /* CRT-nucleon.frag.glsl */; };
+		1E618AD21F4C6DF900DCECEE /* cubify-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AB01F4C6B7000DCECEE /* cubify-nucleon.frag.glsl */; };
+		1E618AD31F4C6DF900DCECEE /* DawnBringer 4bit-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AB11F4C6B7000DCECEE /* DawnBringer 4bit-nucleon.frag.glsl */; };
+		1E618AD41F4C6DF900DCECEE /* disks-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AB21F4C6B7000DCECEE /* disks-nucleon.frag.glsl */; };
+		1E618AD51F4C6DF900DCECEE /* dotdotdot-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AB31F4C6B7000DCECEE /* dotdotdot-nucleon.frag.glsl */; };
+		1E618AD61F4C6DF900DCECEE /* filmgrain-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AB41F4C6B7000DCECEE /* filmgrain-nucleon.frag.glsl */; };
+		1E618AD71F4C6DF900DCECEE /* fireball-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AB51F4C6B7000DCECEE /* fireball-nucleon.frag.glsl */; };
+		1E618AD81F4C6DF900DCECEE /* fisheye-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AB61F4C6B7000DCECEE /* fisheye-nucleon.frag.glsl */; };
+		1E618AD91F4C6DF900DCECEE /* flash-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AB71F4C6B7000DCECEE /* flash-nucleon.frag.glsl */; };
+		1E618ADA1F4C6DF900DCECEE /* glitch01-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AB81F4C6B7000DCECEE /* glitch01-nucleon.frag.glsl */; };
+		1E618ADB1F4C6DF900DCECEE /* glitch02-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AB91F4C6B7000DCECEE /* glitch02-nucleon.frag.glsl */; };
+		1E618ADC1F4C6DF900DCECEE /* glitchA-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618ABA1F4C6B7000DCECEE /* glitchA-nucleon.frag.glsl */; };
+		1E618ADD1F4C6DF900DCECEE /* glitchB-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618ABB1F4C6B7000DCECEE /* glitchB-nucleon.frag.glsl */; };
 		1E618ADE1F4C6DF900DCECEE /* iterationsshiny.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618ABC1F4C6B7000DCECEE /* iterationsshiny.frag.glsl */; };
-		1E618ADF1F4C6DF900DCECEE /* kaleidoscope-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618ABD1F4C6B7000DCECEE /* kaleidoscope-natron.frag.glsl */; };
-		1E618AE01F4C6DF900DCECEE /* medianfilter-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618ABE1F4C6B7000DCECEE /* medianfilter-natron.frag.glsl */; };
-		1E618AE11F4C6DF900DCECEE /* moneyfilter-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618ABF1F4C6B7000DCECEE /* moneyfilter-natron.frag.glsl */; };
-		1E618AE21F4C6DF900DCECEE /* noise distortion-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AC01F4C6B7000DCECEE /* noise distortion-natron.frag.glsl */; };
-		1E618AE31F4C6DF900DCECEE /* oldvideo-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AC11F4C6B7000DCECEE /* oldvideo-natron.frag.glsl */; };
-		1E618AE41F4C6DF900DCECEE /* postprocessing-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AC21F4C6B7000DCECEE /* postprocessing-natron.frag.glsl */; };
-		1E618AE51F4C6DF900DCECEE /* quadmirror-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AC31F4C6B7000DCECEE /* quadmirror-natron.frag.glsl */; };
-		1E618AE61F4C6DF900DCECEE /* sea-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AC41F4C6B7000DCECEE /* sea-natron.frag.glsl */; };
-		1E618AE71F4C6DF900DCECEE /* star nest-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AC51F4C6B7000DCECEE /* star nest-natron.frag.glsl */; };
-		1E618AE81F4C6DF900DCECEE /* stripes-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AC61F4C6B7000DCECEE /* stripes-natron.frag.glsl */; };
-		1E618AE91F4C6DF900DCECEE /* vignette-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AC71F4C6B7000DCECEE /* vignette-natron.frag.glsl */; };
-		1E618AEA1F4C6DF900DCECEE /* voronoi distance-natron.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AC81F4C6B7000DCECEE /* voronoi distance-natron.frag.glsl */; };
+		1E618ADF1F4C6DF900DCECEE /* kaleidoscope-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618ABD1F4C6B7000DCECEE /* kaleidoscope-nucleon.frag.glsl */; };
+		1E618AE01F4C6DF900DCECEE /* medianfilter-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618ABE1F4C6B7000DCECEE /* medianfilter-nucleon.frag.glsl */; };
+		1E618AE11F4C6DF900DCECEE /* moneyfilter-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618ABF1F4C6B7000DCECEE /* moneyfilter-nucleon.frag.glsl */; };
+		1E618AE21F4C6DF900DCECEE /* noise distortion-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AC01F4C6B7000DCECEE /* noise distortion-nucleon.frag.glsl */; };
+		1E618AE31F4C6DF900DCECEE /* oldvideo-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AC11F4C6B7000DCECEE /* oldvideo-nucleon.frag.glsl */; };
+		1E618AE41F4C6DF900DCECEE /* postprocessing-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AC21F4C6B7000DCECEE /* postprocessing-nucleon.frag.glsl */; };
+		1E618AE51F4C6DF900DCECEE /* quadmirror-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AC31F4C6B7000DCECEE /* quadmirror-nucleon.frag.glsl */; };
+		1E618AE61F4C6DF900DCECEE /* sea-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AC41F4C6B7000DCECEE /* sea-nucleon.frag.glsl */; };
+		1E618AE71F4C6DF900DCECEE /* star nest-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AC51F4C6B7000DCECEE /* star nest-nucleon.frag.glsl */; };
+		1E618AE81F4C6DF900DCECEE /* stripes-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AC61F4C6B7000DCECEE /* stripes-nucleon.frag.glsl */; };
+		1E618AE91F4C6DF900DCECEE /* vignette-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AC71F4C6B7000DCECEE /* vignette-nucleon.frag.glsl */; };
+		1E618AEA1F4C6DF900DCECEE /* voronoi distance-nucleon.frag.glsl in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1E618AC81F4C6B7000DCECEE /* voronoi distance-nucleon.frag.glsl */; };
 		1E69C9F11A2B2EDD0099D609 /* ofxsCore.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1E3E3CB517995D5C005F2132 /* ofxsCore.cpp */; };
 		1E69C9F21A2B2EDD0099D609 /* ofxsImageEffect.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1E3E3CB617995D5C005F2132 /* ofxsImageEffect.cpp */; };
 		1E69C9F31A2B2EDD0099D609 /* ofxsInteract.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1E3E3CB717995D5C005F2132 /* ofxsInteract.cpp */; };
@@ -2390,8 +2390,8 @@
 			files = (
 				1E44B0351DEDD033006602AD /* net.sf.openfx.PIK.png in CopyFiles */,
 				1E44B0361DEDD036006602AD /* net.sf.openfx.PIK.svg in CopyFiles */,
-				1E44B0371DEDD038006602AD /* fr.inria.PIKColor.png in CopyFiles */,
-				1E44B0391DEDD04B006602AD /* fr.inria.PIKColor.svg in CopyFiles */,
+				1E44B0371DEDD038006602AD /* io.github.opennucleon.PIKColor.png in CopyFiles */,
+				1E44B0391DEDD04B006602AD /* io.github.opennucleon.PIKColor.svg in CopyFiles */,
 				1E44B03A1DEDD04F006602AD /* PIKColor.gizmo in CopyFiles */,
 				1E44B03B1DEDD051006602AD /* PIKColor.py in CopyFiles */,
 			);
@@ -2485,52 +2485,52 @@
 			dstPath = presets/default;
 			dstSubfolderSpec = 7;
 			files = (
-				1E618AC91F4C6DF900DCECEE /* anaglyphic-natron.frag.glsl in CopyFiles */,
-				1E618ACA1F4C6DF900DCECEE /* barrelblurchroma-natron.frag.glsl in CopyFiles */,
-				1E618ACB1F4C6DF900DCECEE /* bloompaint-natron.frag.glsl in CopyFiles */,
-				1E618ACC1F4C6DF900DCECEE /* bokehdisc-natron.frag.glsl in CopyFiles */,
-				1E618ACD1F4C6DF900DCECEE /* cloud-natron.frag.glsl in CopyFiles */,
-				1E618ACE1F4C6DF900DCECEE /* cloudy sky-natron.frag.glsl in CopyFiles */,
-				1E618ACF1F4C6DF900DCECEE /* cmykhalftone-natron.frag.glsl in CopyFiles */,
-				1E618AD01F4C6DF900DCECEE /* color grid-natron.frag.glsl in CopyFiles */,
-				1E618AD11F4C6DF900DCECEE /* CRT-natron.frag.glsl in CopyFiles */,
-				1E618AD21F4C6DF900DCECEE /* cubify-natron.frag.glsl in CopyFiles */,
-				1E618AD31F4C6DF900DCECEE /* DawnBringer 4bit-natron.frag.glsl in CopyFiles */,
-				1E618AD41F4C6DF900DCECEE /* disks-natron.frag.glsl in CopyFiles */,
-				1E618AD51F4C6DF900DCECEE /* dotdotdot-natron.frag.glsl in CopyFiles */,
-				1E618AD61F4C6DF900DCECEE /* filmgrain-natron.frag.glsl in CopyFiles */,
-				1E618AD71F4C6DF900DCECEE /* fireball-natron.frag.glsl in CopyFiles */,
-				1E618AD81F4C6DF900DCECEE /* fisheye-natron.frag.glsl in CopyFiles */,
-				1E618AD91F4C6DF900DCECEE /* flash-natron.frag.glsl in CopyFiles */,
-				1E618ADA1F4C6DF900DCECEE /* glitch01-natron.frag.glsl in CopyFiles */,
-				1E618ADB1F4C6DF900DCECEE /* glitch02-natron.frag.glsl in CopyFiles */,
-				1E618ADC1F4C6DF900DCECEE /* glitchA-natron.frag.glsl in CopyFiles */,
-				1E618ADD1F4C6DF900DCECEE /* glitchB-natron.frag.glsl in CopyFiles */,
+				1E618AC91F4C6DF900DCECEE /* anaglyphic-nucleon.frag.glsl in CopyFiles */,
+				1E618ACA1F4C6DF900DCECEE /* barrelblurchroma-nucleon.frag.glsl in CopyFiles */,
+				1E618ACB1F4C6DF900DCECEE /* bloompaint-nucleon.frag.glsl in CopyFiles */,
+				1E618ACC1F4C6DF900DCECEE /* bokehdisc-nucleon.frag.glsl in CopyFiles */,
+				1E618ACD1F4C6DF900DCECEE /* cloud-nucleon.frag.glsl in CopyFiles */,
+				1E618ACE1F4C6DF900DCECEE /* cloudy sky-nucleon.frag.glsl in CopyFiles */,
+				1E618ACF1F4C6DF900DCECEE /* cmykhalftone-nucleon.frag.glsl in CopyFiles */,
+				1E618AD01F4C6DF900DCECEE /* color grid-nucleon.frag.glsl in CopyFiles */,
+				1E618AD11F4C6DF900DCECEE /* CRT-nucleon.frag.glsl in CopyFiles */,
+				1E618AD21F4C6DF900DCECEE /* cubify-nucleon.frag.glsl in CopyFiles */,
+				1E618AD31F4C6DF900DCECEE /* DawnBringer 4bit-nucleon.frag.glsl in CopyFiles */,
+				1E618AD41F4C6DF900DCECEE /* disks-nucleon.frag.glsl in CopyFiles */,
+				1E618AD51F4C6DF900DCECEE /* dotdotdot-nucleon.frag.glsl in CopyFiles */,
+				1E618AD61F4C6DF900DCECEE /* filmgrain-nucleon.frag.glsl in CopyFiles */,
+				1E618AD71F4C6DF900DCECEE /* fireball-nucleon.frag.glsl in CopyFiles */,
+				1E618AD81F4C6DF900DCECEE /* fisheye-nucleon.frag.glsl in CopyFiles */,
+				1E618AD91F4C6DF900DCECEE /* flash-nucleon.frag.glsl in CopyFiles */,
+				1E618ADA1F4C6DF900DCECEE /* glitch01-nucleon.frag.glsl in CopyFiles */,
+				1E618ADB1F4C6DF900DCECEE /* glitch02-nucleon.frag.glsl in CopyFiles */,
+				1E618ADC1F4C6DF900DCECEE /* glitchA-nucleon.frag.glsl in CopyFiles */,
+				1E618ADD1F4C6DF900DCECEE /* glitchB-nucleon.frag.glsl in CopyFiles */,
 				1E618ADE1F4C6DF900DCECEE /* iterationsshiny.frag.glsl in CopyFiles */,
-				1E618ADF1F4C6DF900DCECEE /* kaleidoscope-natron.frag.glsl in CopyFiles */,
-				1E618AE01F4C6DF900DCECEE /* medianfilter-natron.frag.glsl in CopyFiles */,
-				1E618AE11F4C6DF900DCECEE /* moneyfilter-natron.frag.glsl in CopyFiles */,
-				1E618AE21F4C6DF900DCECEE /* noise distortion-natron.frag.glsl in CopyFiles */,
-				1E618AE31F4C6DF900DCECEE /* oldvideo-natron.frag.glsl in CopyFiles */,
-				1E618AE41F4C6DF900DCECEE /* postprocessing-natron.frag.glsl in CopyFiles */,
-				1E618AE51F4C6DF900DCECEE /* quadmirror-natron.frag.glsl in CopyFiles */,
-				1E618AE61F4C6DF900DCECEE /* sea-natron.frag.glsl in CopyFiles */,
-				1E618AE71F4C6DF900DCECEE /* star nest-natron.frag.glsl in CopyFiles */,
-				1E618AE81F4C6DF900DCECEE /* stripes-natron.frag.glsl in CopyFiles */,
-				1E618AE91F4C6DF900DCECEE /* vignette-natron.frag.glsl in CopyFiles */,
-				1E618AEA1F4C6DF900DCECEE /* voronoi distance-natron.frag.glsl in CopyFiles */,
-				1E54606F1F41F43B008D6932 /* imagecelshade-natron.frag.glsl in CopyFiles */,
-				1E5460701F41F43B008D6932 /* sharpen-natron.frag.glsl in CopyFiles */,
-				1E5460391F41E060008D6932 /* bilateralfilter-natron.frag.glsl in CopyFiles */,
-				1E54603A1F41E060008D6932 /* bloompostproc-natron.frag.glsl in CopyFiles */,
-				1E54603B1F41E060008D6932 /* blurpoissondisc-natron.frag.glsl in CopyFiles */,
-				1E54603C1F41E060008D6932 /* circularblur-natron.frag.glsl in CopyFiles */,
-				1E54603D1F41E060008D6932 /* fastblur-natron.frag.glsl in CopyFiles */,
-				1E54603E1F41E060008D6932 /* gaussianblur-natron.frag.glsl in CopyFiles */,
-				1E54603F1F41E060008D6932 /* mipmapblur-natron.frag.glsl in CopyFiles */,
+				1E618ADF1F4C6DF900DCECEE /* kaleidoscope-nucleon.frag.glsl in CopyFiles */,
+				1E618AE01F4C6DF900DCECEE /* medianfilter-nucleon.frag.glsl in CopyFiles */,
+				1E618AE11F4C6DF900DCECEE /* moneyfilter-nucleon.frag.glsl in CopyFiles */,
+				1E618AE21F4C6DF900DCECEE /* noise distortion-nucleon.frag.glsl in CopyFiles */,
+				1E618AE31F4C6DF900DCECEE /* oldvideo-nucleon.frag.glsl in CopyFiles */,
+				1E618AE41F4C6DF900DCECEE /* postprocessing-nucleon.frag.glsl in CopyFiles */,
+				1E618AE51F4C6DF900DCECEE /* quadmirror-nucleon.frag.glsl in CopyFiles */,
+				1E618AE61F4C6DF900DCECEE /* sea-nucleon.frag.glsl in CopyFiles */,
+				1E618AE71F4C6DF900DCECEE /* star nest-nucleon.frag.glsl in CopyFiles */,
+				1E618AE81F4C6DF900DCECEE /* stripes-nucleon.frag.glsl in CopyFiles */,
+				1E618AE91F4C6DF900DCECEE /* vignette-nucleon.frag.glsl in CopyFiles */,
+				1E618AEA1F4C6DF900DCECEE /* voronoi distance-nucleon.frag.glsl in CopyFiles */,
+				1E54606F1F41F43B008D6932 /* imagecelshade-nucleon.frag.glsl in CopyFiles */,
+				1E5460701F41F43B008D6932 /* sharpen-nucleon.frag.glsl in CopyFiles */,
+				1E5460391F41E060008D6932 /* bilateralfilter-nucleon.frag.glsl in CopyFiles */,
+				1E54603A1F41E060008D6932 /* bloompostproc-nucleon.frag.glsl in CopyFiles */,
+				1E54603B1F41E060008D6932 /* blurpoissondisc-nucleon.frag.glsl in CopyFiles */,
+				1E54603C1F41E060008D6932 /* circularblur-nucleon.frag.glsl in CopyFiles */,
+				1E54603D1F41E060008D6932 /* fastblur-nucleon.frag.glsl in CopyFiles */,
+				1E54603E1F41E060008D6932 /* gaussianblur-nucleon.frag.glsl in CopyFiles */,
+				1E54603F1F41E060008D6932 /* mipmapblur-nucleon.frag.glsl in CopyFiles */,
 				1E5460401F41E060008D6932 /* mipmapblur.frag.glsl in CopyFiles */,
-				1E5460411F41E060008D6932 /* montecarloblur-natron.frag.glsl in CopyFiles */,
-				1E5460421F41E060008D6932 /* radialblur-natron.frag.glsl in CopyFiles */,
+				1E5460411F41E060008D6932 /* montecarloblur-nucleon.frag.glsl in CopyFiles */,
+				1E5460421F41E060008D6932 /* radialblur-nucleon.frag.glsl in CopyFiles */,
 				1EA70FC51DF5CDA10039BC64 /* c64.frag.glsl in CopyFiles */,
 				1EA70FC61DF5CDA10039BC64 /* glitchA.frag.glsl in CopyFiles */,
 				1EA70FC71DF5CDA10039BC64 /* glitchB.frag.glsl in CopyFiles */,
@@ -3185,8 +3185,8 @@
 				1ED3A26F1BBC3516008128B1 /* net.sf.openfx.NoTimeBlur.svg in CopyFiles */,
 				AC6486E21A41A5C90088844F /* net.sf.openfx.oneViewPlugin.png in CopyFiles */,
 				1E3284AD1A41C4D200C9A4E4 /* net.sf.openfx.oneViewPlugin.svg in CopyFiles */,
-				1E44B03C1DEDD09A006602AD /* fr.inria.PIKColor.png in CopyFiles */,
-				1E44B03D1DEDD09A006602AD /* fr.inria.PIKColor.svg in CopyFiles */,
+				1E44B03C1DEDD09A006602AD /* io.github.opennucleon.PIKColor.png in CopyFiles */,
+				1E44B03D1DEDD09A006602AD /* io.github.opennucleon.PIKColor.svg in CopyFiles */,
 				1E44B03E1DEDD09A006602AD /* net.sf.openfx.PIK.png in CopyFiles */,
 				1E44B03F1DEDD09A006602AD /* net.sf.openfx.PIK.svg in CopyFiles */,
 				1E44B0401DEDD0A1006602AD /* PIKColor.gizmo in CopyFiles */,
@@ -3510,8 +3510,8 @@
 		1E3E3D3717996112005F2132 /* ofxsMultiThread.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ofxsMultiThread.h; sourceTree = "<group>"; };
 		1E3E3D3817996112005F2132 /* ofxsParam.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ofxsParam.h; sourceTree = "<group>"; };
 		1E40E4DE1D114A33008DAE8C /* ShadertoyParse.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ShadertoyParse.cpp; sourceTree = "<group>"; };
-		1E44B0311DEDD019006602AD /* fr.inria.PIKColor.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = fr.inria.PIKColor.png; sourceTree = "<group>"; };
-		1E44B0321DEDD019006602AD /* fr.inria.PIKColor.svg */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = fr.inria.PIKColor.svg; sourceTree = "<group>"; };
+		1E44B0311DEDD019006602AD /* io.github.opennucleon.PIKColor.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = io.github.opennucleon.PIKColor.png; sourceTree = "<group>"; };
+		1E44B0321DEDD019006602AD /* io.github.opennucleon.PIKColor.svg */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = io.github.opennucleon.PIKColor.svg; sourceTree = "<group>"; };
 		1E44B0331DEDD019006602AD /* net.sf.openfx.PIK.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = net.sf.openfx.PIK.png; sourceTree = "<group>"; };
 		1E44B0341DEDD019006602AD /* net.sf.openfx.PIK.svg */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = net.sf.openfx.PIK.svg; sourceTree = "<group>"; };
 		1E4B0DDE240304CF005F41F4 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
@@ -3530,21 +3530,21 @@
 		1E53BF8A1C75CD8100623EE0 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		1E53BF8B1C75CD8100623EE0 /* Makefile */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.make; path = Makefile; sourceTree = "<group>"; };
 		1E53BFA21C75D1D500623EE0 /* ColorBars.ofx.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ColorBars.ofx.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
-		1E54602F1F41E02A008D6932 /* bilateralfilter-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "bilateralfilter-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E5460301F41E02A008D6932 /* bloompostproc-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "bloompostproc-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E5460311F41E02A008D6932 /* blurpoissondisc-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "blurpoissondisc-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E5460321F41E02A008D6932 /* circularblur-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "circularblur-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E5460331F41E02A008D6932 /* fastblur-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "fastblur-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E5460341F41E02A008D6932 /* gaussianblur-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "gaussianblur-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E5460351F41E02A008D6932 /* mipmapblur-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "mipmapblur-natron.frag.glsl"; sourceTree = "<group>"; };
+		1E54602F1F41E02A008D6932 /* bilateralfilter-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "bilateralfilter-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E5460301F41E02A008D6932 /* bloompostproc-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "bloompostproc-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E5460311F41E02A008D6932 /* blurpoissondisc-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "blurpoissondisc-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E5460321F41E02A008D6932 /* circularblur-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "circularblur-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E5460331F41E02A008D6932 /* fastblur-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "fastblur-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E5460341F41E02A008D6932 /* gaussianblur-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "gaussianblur-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E5460351F41E02A008D6932 /* mipmapblur-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "mipmapblur-nucleon.frag.glsl"; sourceTree = "<group>"; };
 		1E5460361F41E02A008D6932 /* mipmapblur.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = mipmapblur.frag.glsl; sourceTree = "<group>"; };
-		1E5460371F41E02A008D6932 /* montecarloblur-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "montecarloblur-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E5460381F41E02A008D6932 /* radialblur-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "radialblur-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E54606D1F41F40B008D6932 /* imagecelshade-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "imagecelshade-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E54606E1F41F40B008D6932 /* sharpen-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "sharpen-natron.frag.glsl"; sourceTree = "<group>"; };
+		1E5460371F41E02A008D6932 /* montecarloblur-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "montecarloblur-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E5460381F41E02A008D6932 /* radialblur-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "radialblur-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E54606D1F41F40B008D6932 /* imagecelshade-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "imagecelshade-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E54606E1F41F40B008D6932 /* sharpen-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "sharpen-nucleon.frag.glsl"; sourceTree = "<group>"; };
 		1E551F5A179950EC00A4135C /* OpenGL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenGL.framework; path = System/Library/Frameworks/OpenGL.framework; sourceTree = SDKROOT; };
 		1E55FCE619F104C70093F33B /* CImg.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CImg.h; sourceTree = "<group>"; };
-		1E58F9321AD6740D00E00CAE /* ofxNatron.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ofxNatron.h; path = openfx/include/ofxNatron.h; sourceTree = SOURCE_ROOT; };
+		1E58F9321AD6740D00E00CAE /* ofxNucleon.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ofxNucleon.h; path = openfx/include/ofxNucleon.h; sourceTree = SOURCE_ROOT; };
 		1E59337D194A0C6300804448 /* Constant.ofx.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Constant.ofx.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 		1E59337F194A0CF400804448 /* Constant.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Constant.cpp; sourceTree = "<group>"; };
 		1E593383194A0D0500804448 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -3572,40 +3572,40 @@
 		1E5EBA161D4BACD90005A5A8 /* glad.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = glad.cpp; path = glad/glad.cpp; sourceTree = "<group>"; };
 		1E5EBA171D4BACD90005A5A8 /* glad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = glad.h; path = glad/glad.h; sourceTree = "<group>"; };
 		1E5EBA181D4C8A5C0005A5A8 /* ofxsOGLFunctions-README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = "ofxsOGLFunctions-README.md"; sourceTree = "<group>"; };
-		1E618AA71F4C6B1B00DCECEE /* anaglyphic-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "anaglyphic-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AA81F4C6B2800DCECEE /* barrelblurchroma-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "barrelblurchroma-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AA91F4C6B3500DCECEE /* bloompaint-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "bloompaint-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AAA1F4C6B3C00DCECEE /* bokehdisc-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "bokehdisc-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AAB1F4C6B7000DCECEE /* cloud-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "cloud-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AAC1F4C6B7000DCECEE /* cloudy sky-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "cloudy sky-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AAD1F4C6B7000DCECEE /* cmykhalftone-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "cmykhalftone-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AAE1F4C6B7000DCECEE /* color grid-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "color grid-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AAF1F4C6B7000DCECEE /* CRT-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "CRT-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AB01F4C6B7000DCECEE /* cubify-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "cubify-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AB11F4C6B7000DCECEE /* DawnBringer 4bit-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "DawnBringer 4bit-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AB21F4C6B7000DCECEE /* disks-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "disks-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AB31F4C6B7000DCECEE /* dotdotdot-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "dotdotdot-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AB41F4C6B7000DCECEE /* filmgrain-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "filmgrain-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AB51F4C6B7000DCECEE /* fireball-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "fireball-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AB61F4C6B7000DCECEE /* fisheye-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "fisheye-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AB71F4C6B7000DCECEE /* flash-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "flash-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AB81F4C6B7000DCECEE /* glitch01-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "glitch01-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AB91F4C6B7000DCECEE /* glitch02-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "glitch02-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618ABA1F4C6B7000DCECEE /* glitchA-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "glitchA-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618ABB1F4C6B7000DCECEE /* glitchB-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "glitchB-natron.frag.glsl"; sourceTree = "<group>"; };
+		1E618AA71F4C6B1B00DCECEE /* anaglyphic-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "anaglyphic-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AA81F4C6B2800DCECEE /* barrelblurchroma-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "barrelblurchroma-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AA91F4C6B3500DCECEE /* bloompaint-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "bloompaint-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AAA1F4C6B3C00DCECEE /* bokehdisc-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "bokehdisc-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AAB1F4C6B7000DCECEE /* cloud-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "cloud-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AAC1F4C6B7000DCECEE /* cloudy sky-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "cloudy sky-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AAD1F4C6B7000DCECEE /* cmykhalftone-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "cmykhalftone-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AAE1F4C6B7000DCECEE /* color grid-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "color grid-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AAF1F4C6B7000DCECEE /* CRT-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "CRT-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AB01F4C6B7000DCECEE /* cubify-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "cubify-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AB11F4C6B7000DCECEE /* DawnBringer 4bit-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "DawnBringer 4bit-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AB21F4C6B7000DCECEE /* disks-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "disks-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AB31F4C6B7000DCECEE /* dotdotdot-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "dotdotdot-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AB41F4C6B7000DCECEE /* filmgrain-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "filmgrain-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AB51F4C6B7000DCECEE /* fireball-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "fireball-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AB61F4C6B7000DCECEE /* fisheye-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "fisheye-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AB71F4C6B7000DCECEE /* flash-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "flash-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AB81F4C6B7000DCECEE /* glitch01-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "glitch01-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AB91F4C6B7000DCECEE /* glitch02-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "glitch02-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618ABA1F4C6B7000DCECEE /* glitchA-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "glitchA-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618ABB1F4C6B7000DCECEE /* glitchB-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "glitchB-nucleon.frag.glsl"; sourceTree = "<group>"; };
 		1E618ABC1F4C6B7000DCECEE /* iterationsshiny.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = iterationsshiny.frag.glsl; sourceTree = "<group>"; };
-		1E618ABD1F4C6B7000DCECEE /* kaleidoscope-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "kaleidoscope-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618ABE1F4C6B7000DCECEE /* medianfilter-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "medianfilter-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618ABF1F4C6B7000DCECEE /* moneyfilter-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "moneyfilter-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AC01F4C6B7000DCECEE /* noise distortion-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "noise distortion-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AC11F4C6B7000DCECEE /* oldvideo-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "oldvideo-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AC21F4C6B7000DCECEE /* postprocessing-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "postprocessing-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AC31F4C6B7000DCECEE /* quadmirror-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "quadmirror-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AC41F4C6B7000DCECEE /* sea-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "sea-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AC51F4C6B7000DCECEE /* star nest-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "star nest-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AC61F4C6B7000DCECEE /* stripes-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "stripes-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AC71F4C6B7000DCECEE /* vignette-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "vignette-natron.frag.glsl"; sourceTree = "<group>"; };
-		1E618AC81F4C6B7000DCECEE /* voronoi distance-natron.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "voronoi distance-natron.frag.glsl"; sourceTree = "<group>"; };
+		1E618ABD1F4C6B7000DCECEE /* kaleidoscope-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "kaleidoscope-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618ABE1F4C6B7000DCECEE /* medianfilter-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "medianfilter-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618ABF1F4C6B7000DCECEE /* moneyfilter-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "moneyfilter-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AC01F4C6B7000DCECEE /* noise distortion-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "noise distortion-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AC11F4C6B7000DCECEE /* oldvideo-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "oldvideo-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AC21F4C6B7000DCECEE /* postprocessing-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "postprocessing-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AC31F4C6B7000DCECEE /* quadmirror-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "quadmirror-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AC41F4C6B7000DCECEE /* sea-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "sea-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AC51F4C6B7000DCECEE /* star nest-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "star nest-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AC61F4C6B7000DCECEE /* stripes-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "stripes-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AC71F4C6B7000DCECEE /* vignette-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "vignette-nucleon.frag.glsl"; sourceTree = "<group>"; };
+		1E618AC81F4C6B7000DCECEE /* voronoi distance-nucleon.frag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "voronoi distance-nucleon.frag.glsl"; sourceTree = "<group>"; };
 		1E69CA011A2B2EDD0099D609 /* Saturation.ofx.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Saturation.ofx.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 		1E69CA031A2B2F350099D609 /* Saturation.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Saturation.cpp; sourceTree = "<group>"; };
 		1E69CA091A2B2F4B0099D609 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -3929,7 +3929,7 @@
 		1ECA4DF51A3F3A6500C5128B /* Ramp.ofx.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Ramp.ofx.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 		1ECA4E0E1A3F3ACD00C5128B /* Radial.ofx.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Radial.ofx.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 		1ECACED81DD86E2700A33888 /* EdgeBlur.gizmo */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = EdgeBlur.gizmo; path = CImg/Blur/EdgeBlur.gizmo; sourceTree = "<group>"; };
-		1ECACED91DD86E2700A33888 /* EdgeBlur.nps */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = EdgeBlur.nps; path = CImg/Blur/EdgeBlur.nps; sourceTree = "<group>"; };
+		1ECACED91DD86E2700A33888 /* EdgeBlur.nucp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = EdgeBlur.nucp; path = CImg/Blur/EdgeBlur.nucp; sourceTree = "<group>"; };
 		1ECACEDA1DD86E2700A33888 /* EdgeBlur.py */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.script.python; name = EdgeBlur.py; path = CImg/Blur/EdgeBlur.py; sourceTree = "<group>"; };
 		1ECE544C185F2374001ED442 /* ReConverge.ofx.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ReConverge.ofx.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 		1ECE544F185F23E3001ED442 /* ReConverge.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ReConverge.cpp; sourceTree = "<group>"; };
@@ -5148,7 +5148,7 @@
 		1E3E3D30179960F9005F2132 /* Headers */ = {
 			isa = PBXGroup;
 			children = (
-				1E58F9321AD6740D00E00CAE /* ofxNatron.h */,
+				1E58F9321AD6740D00E00CAE /* ofxNucleon.h */,
 				1E009D5F17F44D70003071CC /* ofxCore.h */,
 				1EC7C7F918BF4F85002A246F /* ofxDialog.h */,
 				1E009D6017F44D70003071CC /* ofxImageEffect.h */,
@@ -5186,8 +5186,8 @@
 		1E511D441D8AC9700037C61F /* PIK */ = {
 			isa = PBXGroup;
 			children = (
-				1E44B0311DEDD019006602AD /* fr.inria.PIKColor.png */,
-				1E44B0321DEDD019006602AD /* fr.inria.PIKColor.svg */,
+				1E44B0311DEDD019006602AD /* io.github.opennucleon.PIKColor.png */,
+				1E44B0321DEDD019006602AD /* io.github.opennucleon.PIKColor.svg */,
 				1E44B0331DEDD019006602AD /* net.sf.openfx.PIK.png */,
 				1E44B0341DEDD019006602AD /* net.sf.openfx.PIK.svg */,
 				1E511D471D8AC9890037C61F /* PIK.cpp */,
@@ -5564,62 +5564,62 @@
 			isa = PBXGroup;
 			children = (
 				1E738B451DF41DD3000F582E /* Shadertoy.txt */,
-				1E618AA71F4C6B1B00DCECEE /* anaglyphic-natron.frag.glsl */,
+				1E618AA71F4C6B1B00DCECEE /* anaglyphic-nucleon.frag.glsl */,
 				1E738B2F1DF41DD3000F582E /* ball.frag.glsl */,
-				1E618AA81F4C6B2800DCECEE /* barrelblurchroma-natron.frag.glsl */,
+				1E618AA81F4C6B2800DCECEE /* barrelblurchroma-nucleon.frag.glsl */,
 				1EA70F8F1DF5C0500039BC64 /* barrelblurchroma.frag.glsl */,
 				1E738B301DF41DD3000F582E /* basicfractal.frag.glsl */,
-				1E54602F1F41E02A008D6932 /* bilateralfilter-natron.frag.glsl */,
+				1E54602F1F41E02A008D6932 /* bilateralfilter-nucleon.frag.glsl */,
 				1EA70F901DF5C0500039BC64 /* bilateralfilter.frag.glsl */,
 				1E738B311DF41DD3000F582E /* bleepyblocks.frag.glsl */,
-				1E618AA91F4C6B3500DCECEE /* bloompaint-natron.frag.glsl */,
-				1E5460301F41E02A008D6932 /* bloompostproc-natron.frag.glsl */,
+				1E618AA91F4C6B3500DCECEE /* bloompaint-nucleon.frag.glsl */,
+				1E5460301F41E02A008D6932 /* bloompostproc-nucleon.frag.glsl */,
 				1EA70F911DF5C0500039BC64 /* bloompostproc.frag.glsl */,
-				1E5460311F41E02A008D6932 /* blurpoissondisc-natron.frag.glsl */,
+				1E5460311F41E02A008D6932 /* blurpoissondisc-nucleon.frag.glsl */,
 				1EA70F921DF5C0500039BC64 /* blurpoissondisc.frag.glsl */,
-				1E618AAA1F4C6B3C00DCECEE /* bokehdisc-natron.frag.glsl */,
+				1E618AAA1F4C6B3C00DCECEE /* bokehdisc-nucleon.frag.glsl */,
 				1EA70F6E1DF58D6C0039BC64 /* bubbles.frag.glsl */,
 				1EA70FC21DF5C51B0039BC64 /* c64.frag.glsl */,
 				1E738B321DF41DD3000F582E /* cellular.frag.glsl */,
 				1EA70F931DF5C0500039BC64 /* chromaticaberration.frag.glsl */,
-				1E5460321F41E02A008D6932 /* circularblur-natron.frag.glsl */,
+				1E5460321F41E02A008D6932 /* circularblur-nucleon.frag.glsl */,
 				1EA70F941DF5C0500039BC64 /* circularblur.frag.glsl */,
-				1E618AAB1F4C6B7000DCECEE /* cloud-natron.frag.glsl */,
-				1E618AAC1F4C6B7000DCECEE /* cloudy sky-natron.frag.glsl */,
-				1E618AAD1F4C6B7000DCECEE /* cmykhalftone-natron.frag.glsl */,
+				1E618AAB1F4C6B7000DCECEE /* cloud-nucleon.frag.glsl */,
+				1E618AAC1F4C6B7000DCECEE /* cloudy sky-nucleon.frag.glsl */,
+				1E618AAD1F4C6B7000DCECEE /* cmykhalftone-nucleon.frag.glsl */,
 				1EA70F951DF5C0500039BC64 /* cmykhalftone.frag.glsl */,
-				1E618AAE1F4C6B7000DCECEE /* color grid-natron.frag.glsl */,
+				1E618AAE1F4C6B7000DCECEE /* color grid-nucleon.frag.glsl */,
 				1E738B331DF41DD3000F582E /* colorcircles.frag.glsl */,
-				1E618AAF1F4C6B7000DCECEE /* CRT-natron.frag.glsl */,
-				1E618AB01F4C6B7000DCECEE /* cubify-natron.frag.glsl */,
-				1E618AB11F4C6B7000DCECEE /* DawnBringer 4bit-natron.frag.glsl */,
+				1E618AAF1F4C6B7000DCECEE /* CRT-nucleon.frag.glsl */,
+				1E618AB01F4C6B7000DCECEE /* cubify-nucleon.frag.glsl */,
+				1E618AB11F4C6B7000DCECEE /* DawnBringer 4bit-nucleon.frag.glsl */,
 				1E738B341DF41DD3000F582E /* deformflower.frag.glsl */,
-				1E618AB21F4C6B7000DCECEE /* disks-natron.frag.glsl */,
-				1E618AB31F4C6B7000DCECEE /* dotdotdot-natron.frag.glsl */,
+				1E618AB21F4C6B7000DCECEE /* disks-nucleon.frag.glsl */,
+				1E618AB31F4C6B7000DCECEE /* dotdotdot-nucleon.frag.glsl */,
 				1E738B351DF41DD3000F582E /* dotdotdot.frag.glsl */,
-				1E5460331F41E02A008D6932 /* fastblur-natron.frag.glsl */,
+				1E5460331F41E02A008D6932 /* fastblur-nucleon.frag.glsl */,
 				1EA70F961DF5C0500039BC64 /* fastblur.frag.glsl */,
-				1E618AB41F4C6B7000DCECEE /* filmgrain-natron.frag.glsl */,
+				1E618AB41F4C6B7000DCECEE /* filmgrain-nucleon.frag.glsl */,
 				1EA70F971DF5C0500039BC64 /* filmgrain.frag.glsl */,
-				1E618AB51F4C6B7000DCECEE /* fireball-natron.frag.glsl */,
+				1E618AB51F4C6B7000DCECEE /* fireball-nucleon.frag.glsl */,
 				1E738B371DF41DD3000F582E /* fireball.frag.glsl */,
-				1E618AB61F4C6B7000DCECEE /* fisheye-natron.frag.glsl */,
+				1E618AB61F4C6B7000DCECEE /* fisheye-nucleon.frag.glsl */,
 				1E738B381DF41DD3000F582E /* flaring.frag.glsl */,
-				1E618AB71F4C6B7000DCECEE /* flash-natron.frag.glsl */,
+				1E618AB71F4C6B7000DCECEE /* flash-nucleon.frag.glsl */,
 				1E738B391DF41DD3000F582E /* fractaltiling.frag.glsl */,
-				1E5460341F41E02A008D6932 /* gaussianblur-natron.frag.glsl */,
+				1E5460341F41E02A008D6932 /* gaussianblur-nucleon.frag.glsl */,
 				1EA70F981DF5C0500039BC64 /* gaussianblur.frag.glsl */,
-				1E618AB81F4C6B7000DCECEE /* glitch01-natron.frag.glsl */,
+				1E618AB81F4C6B7000DCECEE /* glitch01-nucleon.frag.glsl */,
 				1EA70F991DF5C0500039BC64 /* glitch01.frag.glsl */,
-				1E618AB91F4C6B7000DCECEE /* glitch02-natron.frag.glsl */,
+				1E618AB91F4C6B7000DCECEE /* glitch02-nucleon.frag.glsl */,
 				1EA70F9A1DF5C0500039BC64 /* glitch02.frag.glsl */,
-				1E618ABA1F4C6B7000DCECEE /* glitchA-natron.frag.glsl */,
+				1E618ABA1F4C6B7000DCECEE /* glitchA-nucleon.frag.glsl */,
 				1EA70FC31DF5C51B0039BC64 /* glitchA.frag.glsl */,
-				1E618ABB1F4C6B7000DCECEE /* glitchB-natron.frag.glsl */,
+				1E618ABB1F4C6B7000DCECEE /* glitchB-nucleon.frag.glsl */,
 				1EA70FC41DF5C51B0039BC64 /* glitchB.frag.glsl */,
 				1E738B3A1DF41DD3000F582E /* glowingthing.frag.glsl */,
 				1EA70F9B1DF5C0500039BC64 /* hdrbloom.frag.glsl */,
-				1E54606D1F41F40B008D6932 /* imagecelshade-natron.frag.glsl */,
+				1E54606D1F41F40B008D6932 /* imagecelshade-nucleon.frag.glsl */,
 				1EA70F9C1DF5C0500039BC64 /* imagecelshade.frag.glsl */,
 				1E738B3B1DF41DD3000F582E /* infinitefall.frag.glsl */,
 				1E738B3C1DF41DD3000F582E /* inputtime.frag.glsl */,
@@ -5633,11 +5633,11 @@
 				1EA70F9D1DF5C0500039BC64 /* juliabulb.frag.glsl */,
 				1E738B3D1DF41DD3000F582E /* juliasm.frag.glsl */,
 				1E738B3E1DF41DD3000F582E /* juliatrap.frag.glsl */,
-				1E618ABD1F4C6B7000DCECEE /* kaleidoscope-natron.frag.glsl */,
+				1E618ABD1F4C6B7000DCECEE /* kaleidoscope-nucleon.frag.glsl */,
 				1EA70F7A1DF5A9740039BC64 /* lensflare.frag.glsl */,
 				1EA70F9E1DF5C0500039BC64 /* mandelbrotdist.frag.glsl */,
 				1EA70F8C1DF5AD490039BC64 /* mandelbrottrap.frag.glsl */,
-				1E618ABE1F4C6B7000DCECEE /* medianfilter-natron.frag.glsl */,
+				1E618ABE1F4C6B7000DCECEE /* medianfilter-nucleon.frag.glsl */,
 				1EA70F9F1DF5C0500039BC64 /* medianfilter.frag.glsl */,
 				1E8E4549243C0C2B00B74E4F /* mergeabsminus.frag.glsl */,
 				1E8E454A243C0C2C00B74E4F /* mergein.frag.glsl */,
@@ -5649,46 +5649,46 @@
 				1E8E4542243C050700B74E4F /* mergeover.frag.glsl */,
 				1E8E4548243C0C2B00B74E4F /* mergeplus.frag.glsl */,
 				1E8E454B243C0C2C00B74E4F /* mergescreen.frag.glsl */,
-				1E5460351F41E02A008D6932 /* mipmapblur-natron.frag.glsl */,
+				1E5460351F41E02A008D6932 /* mipmapblur-nucleon.frag.glsl */,
 				1E5460361F41E02A008D6932 /* mipmapblur.frag.glsl */,
-				1E618ABF1F4C6B7000DCECEE /* moneyfilter-natron.frag.glsl */,
+				1E618ABF1F4C6B7000DCECEE /* moneyfilter-nucleon.frag.glsl */,
 				1EA70F8D1DF5AD490039BC64 /* moneyfilter.frag.glsl */,
-				1E5460371F41E02A008D6932 /* montecarloblur-natron.frag.glsl */,
+				1E5460371F41E02A008D6932 /* montecarloblur-nucleon.frag.glsl */,
 				1EA70FA01DF5C0500039BC64 /* montecarloblur.frag.glsl */,
 				1EA70F751DF58D6C0039BC64 /* mpegartifacts.frag.glsl */,
-				1E618AC01F4C6B7000DCECEE /* noise distortion-natron.frag.glsl */,
+				1E618AC01F4C6B7000DCECEE /* noise distortion-nucleon.frag.glsl */,
 				1E738B3F1DF41DD3000F582E /* noise.frag.glsl */,
 				1E738B401DF41DD3000F582E /* noiseanimelectric.frag.glsl */,
 				1E738B411DF41DD3000F582E /* noiseanimlava.frag.glsl */,
 				1E738B421DF41DD3000F582E /* noiseanimwatery.frag.glsl */,
 				1EA70F761DF58D6C0039BC64 /* noiseblur.frag.glsl */,
 				1EA70F8E1DF5AD490039BC64 /* notebook.frag.glsl */,
-				1E618AC11F4C6B7000DCECEE /* oldvideo-natron.frag.glsl */,
+				1E618AC11F4C6B7000DCECEE /* oldvideo-nucleon.frag.glsl */,
 				1EA70FA11DF5C0500039BC64 /* oldvideo.frag.glsl */,
 				1E738B431DF41DD3000F582E /* plasma2.frag.glsl */,
 				1E738B441DF41DD3000F582E /* plasmatriangle.frag.glsl */,
-				1E618AC21F4C6B7000DCECEE /* postprocessing-natron.frag.glsl */,
+				1E618AC21F4C6B7000DCECEE /* postprocessing-nucleon.frag.glsl */,
 				1EA70FA21DF5C0500039BC64 /* postprocessing.frag.glsl */,
-				1E618AC31F4C6B7000DCECEE /* quadmirror-natron.frag.glsl */,
-				1E5460381F41E02A008D6932 /* radialblur-natron.frag.glsl */,
+				1E618AC31F4C6B7000DCECEE /* quadmirror-nucleon.frag.glsl */,
+				1E5460381F41E02A008D6932 /* radialblur-nucleon.frag.glsl */,
 				1EA70FA31DF5C0500039BC64 /* radialblur.frag.glsl */,
 				1EA70FA41DF5C0500039BC64 /* raining.frag.glsl */,
-				1E618AC41F4C6B7000DCECEE /* sea-natron.frag.glsl */,
-				1E54606E1F41F40B008D6932 /* sharpen-natron.frag.glsl */,
+				1E618AC41F4C6B7000DCECEE /* sea-nucleon.frag.glsl */,
+				1E54606E1F41F40B008D6932 /* sharpen-nucleon.frag.glsl */,
 				1E738B461DF41DD3000F582E /* silexarst.frag.glsl */,
 				1E738B471DF41DD3000F582E /* simplefire.frag.glsl */,
 				1E738B481DF41DD3000F582E /* sinebands.frag.glsl */,
 				1E738B491DF41DD3000F582E /* skyatnight.frag.glsl */,
 				1E738B4A1DF41DD3000F582E /* spiral.frag.glsl */,
-				1E618AC51F4C6B7000DCECEE /* star nest-natron.frag.glsl */,
+				1E618AC51F4C6B7000DCECEE /* star nest-nucleon.frag.glsl */,
 				1E738B4B1DF41DD3000F582E /* startunnel.frag.glsl */,
 				1E738B4C1DF41DD3000F582E /* stellar.frag.glsl */,
-				1E618AC61F4C6B7000DCECEE /* stripes-natron.frag.glsl */,
+				1E618AC61F4C6B7000DCECEE /* stripes-nucleon.frag.glsl */,
 				1EA70FA51DF5C0500039BC64 /* tvsnow.frag.glsl */,
 				1EA70FA61DF5C0500039BC64 /* vangogh.frag.glsl */,
 				1E738B4E1DF41DD3000F582E /* venus.frag.glsl */,
-				1E618AC71F4C6B7000DCECEE /* vignette-natron.frag.glsl */,
-				1E618AC81F4C6B7000DCECEE /* voronoi distance-natron.frag.glsl */,
+				1E618AC71F4C6B7000DCECEE /* vignette-nucleon.frag.glsl */,
+				1E618AC81F4C6B7000DCECEE /* voronoi distance-nucleon.frag.glsl */,
 				1E738B4F1DF41DD3000F582E /* warp.frag.glsl */,
 				1EA70F771DF58D6C0039BC64 /* warpproc1.frag.glsl */,
 				1EA70F781DF58D6C0039BC64 /* warpproc2.frag.glsl */,
@@ -6051,7 +6051,7 @@
 			isa = PBXGroup;
 			children = (
 				1ECACED81DD86E2700A33888 /* EdgeBlur.gizmo */,
-				1ECACED91DD86E2700A33888 /* EdgeBlur.nps */,
+				1ECACED91DD86E2700A33888 /* EdgeBlur.nucp */,
 				1ECACEDA1DD86E2700A33888 /* EdgeBlur.py */,
 			);
 			name = PyPlugs;
@@ -10471,7 +10471,7 @@
 					OFX_EXTENSIONS_NUKE,
 					OFX_EXTENSIONS_VEGAS,
 					OFX_EXTENSIONS_TUTTLE,
-					OFX_EXTENSIONS_NATRON,
+					OFX_EXTENSIONS_NUCLEON,
 					OFX_SUPPORTS_OPENGLRENDER,
 				);
 				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
@@ -10516,7 +10516,7 @@
 					OFX_EXTENSIONS_NUKE,
 					OFX_EXTENSIONS_VEGAS,
 					OFX_EXTENSIONS_TUTTLE,
-					OFX_EXTENSIONS_NATRON,
+					OFX_EXTENSIONS_NUCLEON,
 					OFX_SUPPORTS_OPENGLRENDER,
 				);
 				GCC_WARN_ABOUT_MISSING_PROTOTYPES = YES;
